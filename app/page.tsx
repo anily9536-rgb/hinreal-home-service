@@ -8,6 +8,7 @@ import Link from "next/link";
 import SellYourProperty from "@/components/SellYourProperty";
 import { supabase } from "@/lib/supabase";
 import PropertyEnquiry from "@/components/PropertyEnquiry";
+import PropertyImageGallery from "@/components/PropertyImageGallery";
 const categories = [
   {
     name: "Residential",
@@ -398,32 +399,11 @@ feels like your own. Your dream lifestyle begins here.
       boxShadow: "0 5px 16px rgba(16,38,74,0.10)",
     }}
   >
-    {property.images?.[0] ? (
-      <img
-        src={property.images[0]}
-        alt={property.title || "Property"}
-        style={{
-          width: "100%",
-          height: 180,
-          objectFit: "cover",
-          borderRadius: 10,
-        }}
-      />
-    ) : (
-      <div
-        style={{
-          width: "100%",
-          height: 180,
-          borderRadius: 10,
-          background: "#EAF1EB",
-          display: "grid",
-          placeItems: "center",
-          color: "#667",
-        }}
-      >
-        No Image Available
-      </div>
-    )}
+    <PropertyImageGallery
+  images={property.images}
+  title={property.title}
+  height={180}
+/>
 
     <h3 style={{ margin: "12px 0 8px", fontSize: 18 }}>
       {property.title || property.property_type || "Property"}
@@ -719,18 +699,11 @@ feels like your own. Your dream lifestyle begins here.
                     key={property.id}
                     style={{ minWidth: 0 }}
                   >
-                    {property.images?.[0] && (
-                      <img
-                        src={property.images[0]}
-                        alt={property.title || "Property"}
-                        style={{
-                          width: "100%",
-                          height: 210,
-                          objectFit: "cover",
-                          borderRadius: 8,
-                        }}
-                      />
-                    )}
+                    <PropertyImageGallery
+  images={property.images}
+  title={property.title}
+  height={210}
+/>
 
                     <h3>{property.title}</h3>
 <p><strong>Property ID:</strong> {property.property_code}</p>
