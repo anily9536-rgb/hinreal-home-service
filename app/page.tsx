@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import SellYourProperty from "@/components/SellYourProperty";
 import { supabase } from "@/lib/supabase";
-
+import PropertyEnquiry from "@/components/PropertyEnquiry";
 const categories = [
   {
     name: "Residential",
