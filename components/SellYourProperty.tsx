@@ -28,7 +28,24 @@ export default function SellYourProperty() {
   const [mobile, setMobile] = useState("");
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [sessionChecked, setSessionChecked] = useState(false);
 
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setIsLoggedIn(!!data.session);
+      setSessionChecked(true);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session);
+      setSessionChecked(true);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
   useEffect(() => {
     const urls = photos.map(photo => URL.createObjectURL(photo));
     setPreviewUrls(urls);
@@ -175,7 +192,9 @@ setMessage(errorMessage || "Submission failed. Please try again.");
       setSaving(false);
     }
   }
-
+  if (!sessionChecked || !isLoggedIn) {
+    return null;
+  }
   return (
     <section
       style={{
