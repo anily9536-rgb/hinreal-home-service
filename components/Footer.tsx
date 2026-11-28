@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import FooterContact from "@/components/FooterContact";
 
 export default function Footer() {
   return (
@@ -29,7 +30,7 @@ export default function Footer() {
         >
           <Link href="/">Home</Link>
           <Link href="/about">About Us</Link>
-          <Link href="/contact">Contact</Link>
+          <FooterContact />
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms & Conditions</Link>
         </div>
@@ -42,4 +43,3 @@ export default function Footer() {
     </footer>
   );
 }
-
