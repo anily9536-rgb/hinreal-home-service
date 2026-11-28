@@ -3,52 +3,75 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 export default function Header() {
-  
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const router = useRouter();
 
-  
-  
-useEffect(() => {
-  document.body.classList.add("public-site");
+  useEffect(() => {
+    let mounted = true;
 
-  return () => {
-    document.body.classList.remove("public-site");
-  };
-}, []);
-  
-  
-async function handleLogout() {
-  await fetch("/api/logout", {
-    method: "POST",
-  });
+    async function checkSession() {
+      const { data } = await supabase.auth.getSession();
+      if (mounted) setLoggedIn(!!data.session);
+    }
 
-  await supabase.auth.signOut();
-  
-  setMenuOpen(false);
-  window.location.href = "/login";
-}
+    checkSession();
 
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (mounted) setLoggedIn(!!session);
+    });
+
+    document.body.classList.add("public-site");
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+      document.body.classList.remove("public-site");
+    };
+  }, []);
+
+  async function handleLogout() {
+    await fetch("/api/logout", { method: "POST" });
+    await supabase.auth.signOut();
+    setLoggedIn(false);
+    setMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  }
 
   const linkStyle = {
-    color: "#ffffff",
+    color: "#10264A",
     textDecoration: "none",
-    fontSize: "16px",
-    fontWeight: 500,
+    fontSize: "15px",
+    fontWeight: 700,
     padding: "8px 4px",
   };
 
-  
+  const buttonStyle = {
+    background: "#C9A34A",
+    color: "#10264A",
+    border: "1px solid #A77B25",
+    borderRadius: "7px",
+    padding: "9px 13px",
+    fontWeight: 800,
+    cursor: "pointer",
+    textDecoration: "none",
+    textAlign: "center" as const,
+  };
 
   return (
     <header
       style={{
         width: "100%",
-        padding: "10px 20px",
-        background: "#fff",
-        borderBottom: "1px solid #ddd",
+        padding: "10px 15px",
+        background: "#10264A",
+        borderBottom: "3px solid #C9A34A",
         boxSizing: "border-box",
         position: "relative",
         zIndex: 1000,
@@ -58,18 +81,15 @@ async function handleLogout() {
         .desktop-links {
           display: flex;
           align-items: center;
-          gap: 20px;
+          gap: 13px;
         }
-
         .menu-button {
           display: none;
         }
-
         @media (max-width: 700px) {
           .desktop-links {
             display: none;
           }
-
           .menu-button {
             display: flex;
           }
@@ -82,21 +102,20 @@ async function handleLogout() {
           justifyContent: "space-between",
           alignItems: "center",
           width: "100%",
-          gap: "12px",
+          gap: 10,
         }}
       >
-        {/* Public Website Logo and Home */}
-        <a
+        <Link
           href="/"
           onClick={() => setMenuOpen(false)}
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "9px",
+            gap: 9,
             minWidth: 0,
-            color: "#102b55",
+            color: "#fff",
             textDecoration: "none",
-            fontSize: "clamp(16px, 2.5vw, 21px)",
+            fontSize: "clamp(14px, 2.5vw, 21px)",
             fontWeight: 800,
             whiteSpace: "nowrap",
           }}
@@ -105,136 +124,88 @@ async function handleLogout() {
             src="/customer-logo.png"
             alt="Real Home Service logo"
             style={{
-              width: "46px",
-              height: "46px",
+              width: 44,
+              height: 44,
               borderRadius: "50%",
               objectFit: "cover",
               flexShrink: 0,
-              border: "2px solid #d6a52c",
+              border: "2px solid #C9A34A",
             }}
           />
-          <span style={{ color: "#ffffff" }}>Real Home Service</span>
-        </a>
+          Real Home Service
+        </Link>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "15px",
-          }}
-        >
-          <div className="desktop-links">
-            <a href="/" style={linkStyle}>Home</a>
+        <div className="desktop-links">
+          <Link href="/" style={{ ...linkStyle, color: "#fff" }}>Home</Link>
+          <Link href="/about" style={{ ...linkStyle, color: "#fff" }}>About</Link>
+          <Link href="/contact" style={{ ...linkStyle, color: "#fff" }}>Contact</Link>
 
-            <Link href="/about" style={linkStyle}>
-              About
-            </Link>
-
-            <Link href="/contact" style={linkStyle}>
-              Contact
-            </Link>
-
-                        <button
-              type="button"
-              onClick={handleLogout}
-              style={{
-                background: "#c9a34a",
-                color: "#10264a",
-                border: "none",
-                borderRadius: "7px",
-                padding: "9px 15px",
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
-            >
+          {loggedIn ? (
+            <button type="button" onClick={handleLogout} style={buttonStyle}>
               Logout
             </button>
-  
-          </div>
-
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            style={{
-              fontSize: "26px",
-              width: "44px",
-              height: "44px",
-              border: "none",
-              background: "#f3f4f6",
-              borderRadius: "8px",
-              cursor: "pointer",
-              color: "#111",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {menuOpen ? "✕" : "☰"}
-          </button>
+          ) : (
+            <>
+              <Link href="/login" style={buttonStyle}>Customer Login</Link>
+              <Link href="/register" style={buttonStyle}>Register</Link>
+            </>
+          )}
         </div>
-      </nav>
 
-      {/* Mobile Menu */}
-      <div
-        style={{
-          display: menuOpen ? "flex" : "none",
-          position: "absolute",
-          right: "12px",
-          top: "65px",
-          width: "220px",
-          background: "#fff",
-          border: "1px solid #ddd",
-          borderRadius: "10px",
-          padding: "16px",
-          boxShadow: "0 5px 20px rgba(0,0,0,0.15)",
-          flexDirection: "column",
-          gap: "12px",
-          zIndex: 9999,
-        }}
-      >
-        <a
-          href="/"
-          style={linkStyle}
-          onClick={() => setMenuOpen(false)}
-        >
-          Home
-        </a>
-
-        <Link
-          href="/about"
-          style={linkStyle}
-          onClick={() => setMenuOpen(false)}
-        >
-          About
-        </Link>
-
-        <Link
-          href="/contact"
-          style={linkStyle}
-          onClick={() => setMenuOpen(false)}
-        >
-          Contact
-        </Link>
-
-        <hr />
-
-                <button
+        <button
           type="button"
-          onClick={handleLogout}
+          className="menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
           style={{
-            background: "#c9a34a",
-            color: "#10264a",
-            border: "none",
-            borderRadius: "7px",
-            padding: "10px 14px",
-            fontWeight: 700,
+            fontSize: 25,
+            width: 43,
+            height: 43,
+            border: 0,
+            background: "#F8F3E9",
+            borderRadius: 8,
             cursor: "pointer",
+            color: "#10264A",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          Logout
+          {menuOpen ? "✕" : "☰"}
         </button>
-      </div>
+      </nav>
+
+      {menuOpen && (
+        <div
+          style={{
+            position: "absolute",
+            right: 12,
+            top: 65,
+            width: 230,
+            background: "#10264A",
+            border: "2px solid #C9A34A",
+            borderRadius: 10,
+            padding: 15,
+            boxShadow: "0 5px 20px rgba(0,0,0,0.2)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+            zIndex: 9999,
+          }}
+        >
+          <Link href="/" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>Home</Link>
+          <Link href="/about" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>About</Link>
+          <Link href="/contact" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>Contact</Link>
+
+          {loggedIn ? (
+            <button type="button" onClick={handleLogout} style={buttonStyle}>Logout</button>
+          ) : (
+            <>
+              <Link href="/login" style={buttonStyle} onClick={() => setMenuOpen(false)}>Customer Login</Link>
+              <Link href="/register" style={buttonStyle} onClick={() => setMenuOpen(false)}>Register</Link>
+            </>
+          )}
+        </div>
+      )}
     </header>
   );
 }
