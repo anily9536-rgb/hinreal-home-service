@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 export default function PropertyEnquiry({
@@ -16,7 +16,24 @@ export default function PropertyEnquiry({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [sessionChecked, setSessionChecked] = useState(false);
 
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setIsLoggedIn(!!data.session);
+      setSessionChecked(true);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session);
+      setSessionChecked(true);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
   async function submitEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
@@ -45,7 +62,9 @@ export default function PropertyEnquiry({
     setPhone("");
     setMessage("");
   }
-
+  if (!sessionChecked || !isLoggedIn) {
+    return null;
+  }
   return (
     <div style={{ marginTop: 15 }}>
       <button
