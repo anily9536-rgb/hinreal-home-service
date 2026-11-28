@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
-
+import PropertyContactActions from "@/components/PropertyContactActions";
 export default async function PropertyPage({
   params,
 }: {
@@ -80,19 +80,10 @@ export default async function PropertyPage({
           <strong>Description:</strong> {property.description}
         </p>
 
-        {property.phone && (
-          <p>
-            <strong>Contact:</strong> {property.phone}
-          </p>
-        )}
-
-        <a
-          href="/contact"
-          className="btn"
-          style={{ marginTop: "20px" }}
-        >
-          Contact Us
-        </a>
+        <PropertyContactActions
+  phone={property.phone}
+  propertyId={String(property.id)}
+/>
       </main>
 
       <Footer />
