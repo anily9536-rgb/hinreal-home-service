@@ -383,7 +383,7 @@ feels like your own. Your dream lifestyle begins here.
           {latestProperties.length > 0 ? (
             <div style={{ display: "flex", overflowX: "auto", scrollSnapType: "x mandatory", gap: 18, padding: "8px 4px 18px", WebkitOverflowScrolling: "touch" }}>
               {latestProperties.map((property) => (
-              {latestProperties.map((property) => (
+              
   <article
     key={property.id}
     style={{
@@ -483,7 +483,7 @@ feels like your own. Your dream lifestyle begins here.
     )}
   </article>
 ))}
-              ))}
+              
             </div>
           ) : (
             <p style={{ textAlign: "center", color: "#667", padding: 20 }}>
