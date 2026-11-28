@@ -138,7 +138,11 @@ export default function Header() {
         <div className="desktop-links">
           <Link href="/" style={{ ...linkStyle, color: "#fff" }}>Home</Link>
           <Link href="/about" style={{ ...linkStyle, color: "#fff" }}>About</Link>
-          <Link href="/contact" style={{ ...linkStyle, color: "#fff" }}>Contact</Link>
+          {loggedIn && (
+  <Link href="/contact" style={{ ...linkStyle, color: "#fff" }}>
+    Contact
+  </Link>
+)}
 
           {loggedIn ? (
             <button type="button" onClick={handleLogout} style={buttonStyle}>
@@ -194,7 +198,15 @@ export default function Header() {
         >
           <Link href="/" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/about" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>About</Link>
-          <Link href="/contact" style={{ ...linkStyle, color: "#fff" }} onClick={() => setMenuOpen(false)}>Contact</Link>
+          {loggedIn && (
+  <Link
+    href="/contact"
+    style={{ ...linkStyle, color: "#fff" }}
+    onClick={() => setMenuOpen(false)}
+  >
+    Contact
+  </Link>
+)}
 
           {loggedIn ? (
             <button type="button" onClick={handleLogout} style={buttonStyle}>Logout</button>
