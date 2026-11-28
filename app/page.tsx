@@ -383,61 +383,106 @@ feels like your own. Your dream lifestyle begins here.
           {latestProperties.length > 0 ? (
             <div style={{ display: "flex", overflowX: "auto", scrollSnapType: "x mandatory", gap: 18, padding: "8px 4px 18px", WebkitOverflowScrolling: "touch" }}>
               {latestProperties.map((property) => (
-                <Link
-                  key={property.id}
-                  href={`/property/${property.id}`}
-                  style={{ flex: "0 0 280px", scrollSnapAlign: "start", display: "block", background: "#fff", border: "1.5px solid #C9A34A", borderRadius: 14, padding: 12, color: "#10264A", textDecoration: "none", boxShadow: "0 5px 16px rgba(16,38,74,0.10)" }}
-                >
-                  {property.images?.[0] ? (
-                    <img
-                      src={property.images[0]}
-                      alt={property.title || "Property"}
-                      style={{ width: "100%", height: 180, objectFit: "cover", borderRadius: 10 }}
-                    />
-                  ) : (
-                    <div style={{ width: "100%", height: 180, borderRadius: 10, background: "#EAF1EB", display: "grid", placeItems: "center", color: "#667" }}>
-                      No Image Available
-                    </div>
-                  )}
+              {latestProperties.map((property) => (
+  <article
+    key={property.id}
+    style={{
+      flex: "0 0 280px",
+      scrollSnapAlign: "start",
+      display: "block",
+      background: "#fff",
+      border: "1.5px solid #C9A34A",
+      borderRadius: 14,
+      padding: 12,
+      color: "#10264A",
+      boxShadow: "0 5px 16px rgba(16,38,74,0.10)",
+    }}
+  >
+    {property.images?.[0] ? (
+      <img
+        src={property.images[0]}
+        alt={property.title || "Property"}
+        style={{
+          width: "100%",
+          height: 180,
+          objectFit: "cover",
+          borderRadius: 10,
+        }}
+      />
+    ) : (
+      <div
+        style={{
+          width: "100%",
+          height: 180,
+          borderRadius: 10,
+          background: "#EAF1EB",
+          display: "grid",
+          placeItems: "center",
+          color: "#667",
+        }}
+      >
+        No Image Available
+      </div>
+    )}
 
-                  <h3 style={{ margin: "12px 0 8px", fontSize: 18 }}>
-                    {property.title || property.property_type || "Property"}
-                  </h3>
+    <h3 style={{ margin: "12px 0 8px", fontSize: 18 }}>
+      {property.title || property.property_type || "Property"}
+    </h3>
 
-                  <p style={{ margin: "5px 0", fontWeight: 700, color: "#8A641C" }}>
-                    Property Code: {property.property_code || "N/A"}
-                  </p>
+    <p style={{ margin: "5px 0", fontWeight: 700, color: "#8A641C" }}>
+      Property Code: {property.property_code || "N/A"}
+    </p>
 
-                  <p style={{ margin: "5px 0", fontWeight: 800 }}>
-  {property.property_type || "Property"}
-</p>
+    <p style={{ margin: "5px 0", fontWeight: 800 }}>
+      {property.property_type || "Property"}
+    </p>
 
-<p
-  style={{
-    margin: "8px 0",
-    display: "inline-block",
-    padding: "6px 14px",
-    borderRadius: 20,
-    background:
-      property.listing_type === "Rent" ? "#E5F0FF" : "#EAF5E9",
-    color:
-      property.listing_type === "Rent" ? "#1557A0" : "#237A36",
-    fontWeight: 800,
-    fontSize: 14,
-  }}
->
-  {property.listing_type === "Rent" ? "FOR RENT" : "FOR SALE"}
-</p>
+    <p
+      style={{
+        margin: "8px 0",
+        display: "inline-block",
+        padding: "6px 14px",
+        borderRadius: 20,
+        background: property.listing_type === "Rent" ? "#E5F0FF" : "#EAF5E9",
+        color: property.listing_type === "Rent" ? "#1557A0" : "#237A36",
+        fontWeight: 800,
+        fontSize: 14,
+      }}
+    >
+      {property.listing_type === "Rent" ? "FOR RENT" : "FOR SALE"}
+    </p>
 
-                  <p style={{ margin: "5px 0" }}>
-                    📍 {property.locality || property.address || "Location not provided"}
-                  </p>
+    <p style={{ margin: "5px 0" }}>
+      📍 {property.locality || property.address || "Location not provided"}
+    </p>
 
-                  <p style={{ margin: "8px 0 2px", fontWeight: 800, fontSize: 19 }}>
-                    {property.listing_type === "Rent" ? "Rent: " : "Price: "}
-                    ₹{Number(property.price || 0).toLocaleString("en-IN")}
-                  </p>
-                </Link>
+    <p style={{ margin: "8px 0 12px", fontWeight: 800, fontSize: 19 }}>
+      {property.listing_type === "Rent" ? "Rent: " : "Price: "}
+      ₹{Number(property.price || 0).toLocaleString("en-IN")}
+    </p>
+
+    <Link
+      href={`/property/${property.id}`}
+      style={{
+        display: "block",
+        textAlign: "center",
+        padding: 10,
+        marginBottom: 10,
+        border: "1px solid #C9A34A",
+        borderRadius: 8,
+        color: "#10264A",
+        textDecoration: "none",
+        fontWeight: 700,
+      }}
+    >
+      View Details
+    </Link>
+
+    {property.status !== "sold" && (
+      <PropertyEnquiry propertyId={String(property.id)} />
+    )}
+  </article>
+))}
               ))}
             </div>
           ) : (
