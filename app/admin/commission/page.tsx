@@ -330,7 +330,7 @@ export default function CommissionPage() {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>REAL HOME SERVICE - Commission Bill</title>
+          <title>RMS Real Estate - Commission Bill</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 30px; color: #1e293b; }
             .company-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; }
@@ -348,7 +348,7 @@ export default function CommissionPage() {
         <body>
           <div class="company-header">
             <img src="${window.location.origin}/admin-logo.png" alt="Company Logo">
-            <h1>REAL HOME SERVICE</h1>
+            <h1>RMS Real Estate</h1>
           </div>
           <h2 class="bill-title">PROPERTY COMMISSION BILL</h2>
           <p class="details">Period: ${escapeHtml(monthLabel)} ${escapeHtml(yearLabel)}</p>
@@ -392,7 +392,7 @@ export default function CommissionPage() {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>REAL HOME SERVICE - Property Commission Bill</title>
+          <title>RMS Real Estate  - Property Commission Bill</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 30px; color: #1e293b; }
             .company-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; }
@@ -409,7 +409,7 @@ export default function CommissionPage() {
         <body>
           <div class="company-header">
             <img src="${window.location.origin}/admin-logo.png" alt="Company Logo">
-            <h1>REAL HOME SERVICE</h1>
+            <h1>RMS Real Estate</h1>
           </div>
           <h2>PROPERTY COMMISSION BILL</h2>
           <p class="details">Property ID: ${escapeHtml(item.property_code)}</p>
