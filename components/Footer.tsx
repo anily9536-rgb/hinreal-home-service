@@ -12,7 +12,7 @@ export default function Footer() {
           padding: "20px",
         }}
       >
-        <h2>Real Home Service</h2>
+        <h2>RMS Real Estate</h2>
 
         <p>
           Your trusted platform for buying, selling
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
 
         <p>
-          © {new Date().getFullYear()} Real Home Service.
+          © {new Date().getFullYear()} RMS Real Estate.
           All Rights Reserved.
         </p>
       </div>
