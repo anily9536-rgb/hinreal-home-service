@@ -134,7 +134,7 @@ export default function Header() {
     border: "2px solid #C9A34A",
   }}
 />
-          />
+          
           Real Home Service
         </Link>
 
