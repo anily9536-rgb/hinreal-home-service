@@ -48,10 +48,10 @@ export default function AdminAboutPage() {
       <main className="container" style={{ padding: "30px 20px" }}>
         <h1>Admin About</h1>
 
-        <h2>Real Home Service</h2>
+        <h2>RMS Real Estate</h2>
 
         <p>
-          Real Home Service is a platform for buying,
+          RMS Real Estate is a platform for buying,
           selling and renting residential and commercial properties.
         </p>
 
