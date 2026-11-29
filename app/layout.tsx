@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   },
 
   title: {
-    default: "Real Home Service | Buy, Sell & Rent Property in Ahmedabad",
+    default: "RMS Real Estate | Buy, Sell & Rent Property in Ahmedabad",
     template: "%s | Real Home Service Ahmedabad",
   },
 
   description:
-    "Find residential, commercial, apartment, villa and land properties for sale and rent in Ahmedabad, Gujarat. Explore property listings with Real Home Service.",
+    "Find residential, commercial, apartment, villa and land properties for sale and rent in Ahmedabad, Gujarat. Explore property listings with RMS Real Estate.",
 
   keywords: [
     "Real Estate Ahmedabad",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Real Home Service",
-    title: "Real Home Service | Ahmedabad Real Estate",
+    siteName: "RMS Real Estate",
+    title: "RMS Real Estate | Ahmedabad Real Estate",
     description:
       "Explore properties for sale and rent in Ahmedabad, Gujarat.",
     images: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: "Real Home Service",
+        alt: "RMS Real Estate",
       },
     ],
   },
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  name: "Real Home Service",
+  name: "RMS Real Estate",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/logo.png`,
