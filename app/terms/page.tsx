@@ -11,7 +11,7 @@ export default function TermsPage() {
         <h1>Terms & Conditions</h1>
 
         <p>
-          Welcome to Real Home Service. By using our
+          Welcome to RMS Real Estate. By using our
           website, you agree to these terms and conditions.
         </p>
 
@@ -54,7 +54,7 @@ export default function TermsPage() {
         <h2>7. Contact</h2>
         <p>
           For questions about these terms, please
-          contact Real Home Service.
+          contact RMS Real Estate.
         </p>
       </main>
 
