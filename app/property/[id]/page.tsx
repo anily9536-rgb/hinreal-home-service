@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
 import PropertyContactActions from "@/components/PropertyContactActions";
+import PropertyImageGallery from "@/components/PropertyImageGallery";
 export default async function PropertyPage({
   params,
 }: {
