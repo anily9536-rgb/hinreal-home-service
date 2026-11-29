@@ -7,12 +7,14 @@ type Props = {
   images?: string[] | null;
   title?: string | null;
   height?: number;
+  priority?: boolean;
 };
 
 export default function PropertyImageGallery({
   images,
   title = "Property",
   height = 220,
+  priority = false,
 }: Props) {
   const photos = (images || []).filter(
     (photo) => typeof photo === "string" && photo.trim()
@@ -23,13 +25,15 @@ export default function PropertyImageGallery({
 
   if (!photos.length) {
     return (
-      <div style={{
-        height,
-        background: "#EAF1EB",
-        display: "grid",
-        placeItems: "center",
-        borderRadius: 10,
-      }}>
+      <div
+        style={{
+          height,
+          background: "#EAF1EB",
+          display: "grid",
+          placeItems: "center",
+          borderRadius: 10,
+        }}
+      >
         No Property Image
       </div>
     );
@@ -66,6 +70,9 @@ export default function PropertyImageGallery({
           alt={title || "Property"}
           width={1200}
           height={800}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
           style={{
             width: "100%",
             height: "100%",
@@ -73,16 +80,18 @@ export default function PropertyImageGallery({
           }}
         />
 
-        <span style={{
-          position: "absolute",
-          bottom: 9,
-          right: 9,
-          background: "#10264A",
-          color: "white",
-          padding: "7px 11px",
-          borderRadius: 20,
-          fontWeight: 700,
-        }}>
+        <span
+          style={{
+            position: "absolute",
+            bottom: 9,
+            right: 9,
+            background: "#10264A",
+            color: "white",
+            padding: "7px 11px",
+            borderRadius: 20,
+            fontWeight: 700,
+          }}
+        >
           View Photos ({photos.length})
         </span>
       </button>
@@ -142,6 +151,7 @@ export default function PropertyImageGallery({
               alt={`${title} photo ${active + 1}`}
               width={1400}
               height={1000}
+              decoding="async"
               style={{
                 width: "100%",
                 maxWidth: "1400px",
@@ -174,9 +184,10 @@ export default function PropertyImageGallery({
                 onClick={() => setActive(index)}
                 style={{
                   padding: 2,
-                  border: active === index
-                    ? "3px solid #C9A34A"
-                    : "1px solid white",
+                  border:
+                    active === index
+                      ? "3px solid #C9A34A"
+                      : "1px solid white",
                   background: "transparent",
                 }}
               >
@@ -185,6 +196,8 @@ export default function PropertyImageGallery({
                   alt={`Photo ${index + 1}`}
                   width={65}
                   height={55}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     width: 65,
                     height: 55,
