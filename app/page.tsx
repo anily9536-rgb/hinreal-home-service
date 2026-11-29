@@ -43,6 +43,73 @@ const categories = [
   },
 ];
 
+const showcaseImages = [
+  {
+    src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+    alt: "Luxury Dream Property",
+    priority: true,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+    alt: "Luxury Residential Property",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=75",
+    alt: "Luxury Villa",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=75",
+    alt: "Modern Apartment",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+    alt: "Commercial Property",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+    alt: "Premium Land",
+  },
+];
+
+const showcaseContent = [
+  {
+    title: "Your Dream Property, Our Priority",
+    subtitle: "Find Your Perfect Place to Call Home",
+    description:
+      "Step into a world where elegance meets comfort. At Real Home Service, we bring you carefully selected residential homes, luxurious villas, modern apartments and premium commercial spaces. Every property represents an opportunity to build your future, create lasting memories and make a smart investment. Discover exceptional spaces, explore prime locations and let us help you find a place that truly feels like your own. Your dream lifestyle begins here.",
+  },
+  {
+    title: "Your Dream Property, Our Priority",
+    subtitle: "Find Your Perfect Place to Call Home",
+    description:
+      "Discover beautiful homes, premium apartments, commercial spaces and valuable land opportunities. Whether you are searching for your dream home or planning your next property purchase, Real Home Service helps you explore possibilities and find a property that suits your needs.",
+  },
+  {
+    title: "Experience the Art of Luxury Living",
+    subtitle: "A Beautiful Villa for a Beautiful Life",
+    description:
+      "Discover elegant villas that offer privacy, spacious living and timeless beauty. Explore impressive architecture, peaceful surroundings and thoughtfully designed spaces. Find a place where your family can create wonderful memories and enjoy a lifestyle you have always imagined.",
+  },
+  {
+    title: "Modern Apartments, Better Living",
+    subtitle: "Designed Around Your Lifestyle",
+    description:
+      "Step into modern living with apartments designed for comfort, convenience and everyday elegance. Explore attractive homes, smart layouts and locations close to essential facilities. Find an apartment that makes daily life comfortable and gives you a place to truly belong.",
+  },
+  {
+    title: "The Perfect Space for Your Business",
+    subtitle: "Where Business Meets Opportunity",
+    description:
+      "Give your business the right place to grow. Explore commercial properties, office spaces and retail locations that match your business vision. Discover spaces with potential, convenient surroundings and the flexibility to support your next business milestone.",
+  },
+  {
+    title: "Build Your Future on the Right Land",
+    subtitle: "Discover a Place Full of Possibilities",
+    description:
+      "Every great project begins with the right piece of land. Explore land opportunities for your dream home, future development or business plans. Discover different locations and possibilities with Real Home Service and take a confident step towards your property goals.",
+  },
+];
+
 export default function Home() {
   const [propertyType, setPropertyType] = useState("");
   const [listingType, setListingType] = useState("");
@@ -188,6 +255,9 @@ export default function Home() {
             alt="Real Home Service Logo"
             width={140}
             height={140}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             style={{
               display: "block",
               width: 140,
@@ -218,446 +288,110 @@ export default function Home() {
             WebkitOverflowScrolling: "touch",
           }}
         >
-          {/* PREMIUM PROPERTY SHOWCASE */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "35px auto",
-              padding: 20,
-              background: "#F8F3E9",
-              border: "2px solid #D4AF37",
-              borderRadius: 18,
-              boxShadow: "0 6px 20px rgba(0,0,0,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
-              alt="Luxury Dream Property"
-              width={1400}
-              height={900}
+          {showcaseContent.map((content, index) => (
+            <section
+              key={index}
               style={{
+                maxWidth: 1100,
                 width: "100%",
-                height: 350,
-                objectFit: "cover",
-                borderRadius: 12,
-                display: "block",
+                flex: "0 0 100%",
+                scrollSnapAlign: "start",
+                margin: index === 0 ? "35px auto" : "40px auto",
+                padding: index === 0 ? 20 : 18,
+                background: index === 0 ? "#F8F3E9" : "#EAF1EB",
+                border:
+                  index === 0
+                    ? "2px solid #D4AF37"
+                    : "1.5px solid #C9A34A",
+                borderRadius: index === 0 ? 18 : 20,
+                boxShadow:
+                  index === 0
+                    ? "0 6px 20px rgba(0,0,0,0.10)"
+                    : "0 8px 25px rgba(16,38,74,0.10)",
               }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 12px" }}>
-              <h2
+            >
+              <img
+                src={showcaseImages[index].src}
+                alt={showcaseImages[index].alt}
+                width={1400}
+                height={900}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding="async"
                 style={{
-                  color: "#10264A",
-                  fontSize: 30,
-                  fontWeight: 800,
-                  marginBottom: 8,
+                  width: "100%",
+                  height: index === 0 ? 350 : 330,
+                  objectFit: "cover",
+                  borderRadius: index === 0 ? 12 : 14,
+                  display: "block",
+                }}
+              />
+
+              <div
+                style={{
+                  textAlign: "center",
+                  padding:
+                    index === 0
+                      ? "25px 12px"
+                      : "25px 15px",
                 }}
               >
-                Your Dream Property, Our Priority
-              </h2>
+                <h2
+                  style={{
+                    color: "#10264A",
+                    fontSize: index === 0 ? 30 : 29,
+                    fontWeight: 800,
+                    margin: index === 0 ? "0 0 8px" : "0 0 10px",
+                  }}
+                >
+                  {content.title}
+                </h2>
 
-              <h3
-                style={{
-                  color: "#B88625",
-                  fontSize: 21,
-                  fontStyle: "italic",
-                  marginBottom: 15,
-                }}
-              >
-                Find Your Perfect Place to Call Home
-              </h3>
+                <h3
+                  style={{
+                    color: index === 0 ? "#B88625" : "#A77B25",
+                    fontSize: index === 0 ? 21 : 20,
+                    fontStyle: "italic",
+                    margin: index === 0 ? "0 0 15px" : "0 0 15px",
+                  }}
+                >
+                  {content.subtitle}
+                </h3>
 
-              <p
-                style={{
-                  color: "#26364B",
-                  fontSize: 16,
-                  fontWeight: 500,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Step into a world where elegance meets comfort. At Real
-                Home Service, we bring you carefully selected residential
-                homes, luxurious villas, modern apartments and premium
-                commercial spaces. Every property represents an opportunity
-                to build your future, create lasting memories and make a
-                smart investment. Discover exceptional spaces, explore
-                prime locations and let us help you find a place that truly
-                feels like your own. Your dream lifestyle begins here.
-              </p>
+                <p
+                  style={{
+                    color: index === 0 ? "#26364B" : "#344456",
+                    fontSize: 16,
+                    fontWeight: index === 0 ? 500 : undefined,
+                    lineHeight: 1.9,
+                    maxWidth: 850,
+                    margin: "0 auto",
+                  }}
+                >
+                  {content.description}
+                </p>
 
-              <Link
-                href="/"
-                style={{
-                  display: "inline-block",
-                  marginTop: 22,
-                  padding: "14px 30px",
-                  background: "#C9A34A",
-                  color: "#10264A",
-                  fontSize: 17,
-                  fontWeight: "bold",
-                  borderRadius: 8,
-                  textDecoration: "none",
-                }}
-              >
-                Explore Properties →
-              </Link>
-            </div>
-          </section>
-
-          {/* PREMIUM PROPERTY SHOWCASE 1 */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "40px auto",
-              padding: 18,
-              background: "#EAF1EB",
-              border: "1.5px solid #C9A34A",
-              borderRadius: 20,
-              boxShadow: "0 8px 25px rgba(16,38,74,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
-              alt="Luxury Dream Property"
-              width={1400}
-              height={900}
-              style={{
-                width: "100%",
-                height: 330,
-                objectFit: "cover",
-                borderRadius: 14,
-                display: "block",
-              }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 15px" }}>
-              <h2
-                style={{
-                  color: "#10264A",
-                  fontSize: 29,
-                  fontWeight: 800,
-                  margin: "0 0 10px",
-                }}
-              >
-                Your Dream Property, Our Priority
-              </h2>
-
-              <h3
-                style={{
-                  color: "#A77B25",
-                  fontSize: 20,
-                  fontStyle: "italic",
-                  margin: "0 0 15px",
-                }}
-              >
-                Find Your Perfect Place to Call Home
-              </h3>
-
-              <p
-                style={{
-                  color: "#344456",
-                  fontSize: 16,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Discover beautiful homes, premium apartments, commercial
-                spaces and valuable land opportunities. Whether you are
-                searching for your dream home or planning your next
-                property purchase, Real Home Service helps you explore
-                possibilities and find a property that suits your needs.
-              </p>
-            </div>
-          </section>
-
-          {/* PREMIUM PROPERTY SHOWCASE 2 - VILLA */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "40px auto",
-              padding: 18,
-              background: "#EAF1EB",
-              border: "1.5px solid #C9A34A",
-              borderRadius: 20,
-              boxShadow: "0 8px 25px rgba(16,38,74,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400"
-              alt="Luxury Villa"
-              width={1400}
-              height={900}
-              style={{
-                width: "100%",
-                height: 330,
-                objectFit: "cover",
-                borderRadius: 14,
-                display: "block",
-              }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 15px" }}>
-              <h2
-                style={{
-                  color: "#10264A",
-                  fontSize: 29,
-                  fontWeight: 800,
-                  margin: "0 0 10px",
-                }}
-              >
-                Experience the Art of Luxury Living
-              </h2>
-
-              <h3
-                style={{
-                  color: "#A77B25",
-                  fontSize: 20,
-                  fontStyle: "italic",
-                  margin: "0 0 15px",
-                }}
-              >
-                A Beautiful Villa for a Beautiful Life
-              </h3>
-
-              <p
-                style={{
-                  color: "#344456",
-                  fontSize: 16,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Discover elegant villas that offer privacy, spacious
-                living and timeless beauty. Explore impressive architecture,
-                peaceful surroundings and thoughtfully designed spaces.
-                Find a place where your family can create wonderful
-                memories and enjoy a lifestyle you have always imagined.
-              </p>
-            </div>
-          </section>
-
-          {/* PREMIUM PROPERTY SHOWCASE 3 - APARTMENT */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "40px auto",
-              padding: 18,
-              background: "#EAF1EB",
-              border: "1.5px solid #C9A34A",
-              borderRadius: 20,
-              boxShadow: "0 8px 25px rgba(16,38,74,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400"
-              alt="Modern Apartment"
-              width={1400}
-              height={900}
-              style={{
-                width: "100%",
-                height: 330,
-                objectFit: "cover",
-                borderRadius: 14,
-                display: "block",
-              }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 15px" }}>
-              <h2
-                style={{
-                  color: "#10264A",
-                  fontSize: 29,
-                  fontWeight: 800,
-                  margin: "0 0 10px",
-                }}
-              >
-                Modern Apartments, Better Living
-              </h2>
-
-              <h3
-                style={{
-                  color: "#A77B25",
-                  fontSize: 20,
-                  fontStyle: "italic",
-                  margin: "0 0 15px",
-                }}
-              >
-                Designed Around Your Lifestyle
-              </h3>
-
-              <p
-                style={{
-                  color: "#344456",
-                  fontSize: 16,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Step into modern living with apartments designed for
-                comfort, convenience and everyday elegance. Explore
-                attractive homes, smart layouts and locations close to
-                essential facilities. Find an apartment that makes daily
-                life comfortable and gives you a place to truly belong.
-              </p>
-            </div>
-          </section>
-
-          {/* PREMIUM PROPERTY SHOWCASE 4 - COMMERCIAL */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "40px auto",
-              padding: 18,
-              background: "#EAF1EB",
-              border: "1.5px solid #C9A34A",
-              borderRadius: 20,
-              boxShadow: "0 8px 25px rgba(16,38,74,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400"
-              alt="Commercial Property"
-              width={1400}
-              height={900}
-              style={{
-                width: "100%",
-                height: 330,
-                objectFit: "cover",
-                borderRadius: 14,
-                display: "block",
-              }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 15px" }}>
-              <h2
-                style={{
-                  color: "#10264A",
-                  fontSize: 29,
-                  fontWeight: 800,
-                  margin: "0 0 10px",
-                }}
-              >
-                The Perfect Space for Your Business
-              </h2>
-
-              <h3
-                style={{
-                  color: "#A77B25",
-                  fontSize: 20,
-                  fontStyle: "italic",
-                  margin: "0 0 15px",
-                }}
-              >
-                Where Business Meets Opportunity
-              </h3>
-
-              <p
-                style={{
-                  color: "#344456",
-                  fontSize: 16,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Give your business the right place to grow. Explore
-                commercial properties, office spaces and retail locations
-                that match your business vision. Discover spaces with
-                potential, convenient surroundings and the flexibility
-                to support your next business milestone.
-              </p>
-            </div>
-          </section>
-
-          {/* PREMIUM PROPERTY SHOWCASE 5 - LAND */}
-          <section
-            style={{
-              maxWidth: 1100,
-              width: "100%",
-              flex: "0 0 100%",
-              scrollSnapAlign: "start",
-              margin: "40px auto",
-              padding: 18,
-              background: "#EAF1EB",
-              border: "1.5px solid #C9A34A",
-              borderRadius: 20,
-              boxShadow: "0 8px 25px rgba(16,38,74,0.10)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400"
-              alt="Premium Land"
-              width={1400}
-              height={900}
-              style={{
-                width: "100%",
-                height: 330,
-                objectFit: "cover",
-                borderRadius: 14,
-                display: "block",
-              }}
-            />
-
-            <div style={{ textAlign: "center", padding: "25px 15px" }}>
-              <h2
-                style={{
-                  color: "#10264A",
-                  fontSize: 29,
-                  fontWeight: 800,
-                  margin: "0 0 10px",
-                }}
-              >
-                Build Your Future on the Right Land
-              </h2>
-
-              <h3
-                style={{
-                  color: "#A77B25",
-                  fontSize: 20,
-                  fontStyle: "italic",
-                  margin: "0 0 15px",
-                }}
-              >
-                Discover a Place Full of Possibilities
-              </h3>
-
-              <p
-                style={{
-                  color: "#344456",
-                  fontSize: 16,
-                  lineHeight: 1.9,
-                  maxWidth: 850,
-                  margin: "0 auto",
-                }}
-              >
-                Every great project begins with the right piece of land.
-                Explore land opportunities for your dream home, future
-                development or business plans. Discover different locations
-                and possibilities with Real Home Service and take a
-                confident step towards your property goals.
-              </p>
-            </div>
-          </section>
+                {index === 0 && (
+                  <Link
+                    href="/"
+                    style={{
+                      display: "inline-block",
+                      marginTop: 22,
+                      padding: "14px 30px",
+                      background: "#C9A34A",
+                      color: "#10264A",
+                      fontSize: 17,
+                      fontWeight: "bold",
+                      borderRadius: 8,
+                      textDecoration: "none",
+                    }}
+                  >
+                    Explore Properties →
+                  </Link>
+                )}
+              </div>
+            </section>
+          ))}
         </div>
 
         {/* PREMIUM SALE PROPERTY HEADING */}
@@ -1201,6 +935,8 @@ export default function Home() {
                   alt={category.name}
                   width={230}
                   height={150}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     display: "block",
                     width: "100%",
