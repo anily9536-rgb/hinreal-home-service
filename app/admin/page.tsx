@@ -655,7 +655,7 @@ function printBill() {
     <!DOCTYPE html>
     <html>
       <head>
-        <title>REAL HOME SERVICE - Sales Bill</title>
+        <title>RMS Real Estate - Sales Bill</title>
         <style>
           body {
             font-family: Arial, sans-serif;
