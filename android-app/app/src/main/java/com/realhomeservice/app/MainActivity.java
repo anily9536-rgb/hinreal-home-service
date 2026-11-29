@@ -9,15 +9,20 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebResourceRequest;
 import android.webkit.ValueCallback;
+import android.webkit.JavascriptInterface;
 import android.content.Intent;
 import android.content.ClipData;
 import android.net.Uri;
+import android.print.PrintManager;
+import android.print.PrintDocumentAdapter;
+import android.content.Context;
 
 import java.util.ArrayList;
 
 public class MainActivity extends Activity {
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
+
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
 
@@ -33,7 +38,16 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
 
+        // Android print bridge
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void printBill() {
+                runOnUiThread(() -> startPrint());
+            }
+        }, "AndroidPrint");
+
         webView.setWebViewClient(new WebViewClient() {
+
             @Override
             public boolean shouldOverrideUrlLoading(
                 WebView view, WebResourceRequest request
@@ -47,9 +61,27 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                 return true;
             }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+
+                // Route website print button to Android print preview
+                view.evaluateJavascript(
+                    "(function() {" +
+                    "window.print = function() {" +
+                    "if (window.AndroidPrint) {" +
+                    "window.AndroidPrint.printBill();" +
+                    "}" +
+                    "};" +
+                    "})();",
+                    null
+                );
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+
             @Override
             public boolean onShowFileChooser(
                 WebView view,
@@ -59,16 +91,20 @@ public class MainActivity extends Activity {
                 if (filePathCallback != null) {
                     filePathCallback.onReceiveValue(null);
                 }
+
                 filePathCallback = callback;
 
                 try {
                     Intent intent = fileChooserParams.createIntent();
                     intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+
                     startActivityForResult(
                         Intent.createChooser(intent, "Select photos"),
                         FILE_CHOOSER_REQUEST_CODE
                     );
+
                     return true;
+
                 } catch (Exception e) {
                     filePathCallback = null;
                     return false;
@@ -79,8 +115,31 @@ public class MainActivity extends Activity {
         webView.loadUrl(BuildConfig.START_URL);
     }
 
+    private void startPrint() {
+        if (webView == null) return;
+
+        try {
+            PrintManager printManager =
+                (PrintManager) getSystemService(Context.PRINT_SERVICE);
+
+            String jobName = "Real Home Service Bill";
+
+            PrintDocumentAdapter printAdapter =
+                webView.createPrintDocumentAdapter(jobName);
+
+            printManager.print(jobName, printAdapter, null);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    protected void onActivityResult(
+        int requestCode, int resultCode, Intent data
+    ) {
+        super.onActivityResult(requestCode, resultCode, data);
+
         if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
             Uri[] results = null;
 
@@ -89,10 +148,13 @@ public class MainActivity extends Activity {
 
                 if (clipData != null) {
                     ArrayList<Uri> selectedUris = new ArrayList<>();
+
                     for (int i = 0; i < clipData.getItemCount(); i++) {
                         selectedUris.add(clipData.getItemAt(i).getUri());
                     }
+
                     results = selectedUris.toArray(new Uri[0]);
+
                 } else if (data.getData() != null) {
                     results = new Uri[] { data.getData() };
                 }
@@ -102,18 +164,25 @@ public class MainActivity extends Activity {
                 filePathCallback.onReceiveValue(results);
                 filePathCallback = null;
             }
-            return;
         }
-
-        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override
     public void onBackPressed() {
+        // Return to the previous website page when available.
+        // Do not close the Admin APK when there is no page history.
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
-        } else {
-            super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.destroy();
+            webView = null;
+        }
+
+        super.onDestroy();
     }
 }
