@@ -730,7 +730,7 @@ function printBill() {
       <body>
         <div class="company-header">
           <img src="${window.location.origin}/admin-logo.png" alt="Company Logo">
-          <h1>REAL HOME SERVICE</h1>
+          <h1>RMS Real Estate</h1>
         </div>
 
         <h2 class="bill-title">SALES BILL</h2>
@@ -830,7 +830,7 @@ function printPurchaseBill() {
     <body>
       <div class="header">
         <img src="${window.location.origin}/admin-logo.png">
-        <h1>REAL HOME SERVICE</h1>
+        <h1>RMS Real Estate</h1>
       </div>
 
       <h2>PROPERTY PURCHASE BILL</h2>
@@ -940,7 +940,7 @@ function printPurchaseBill() {
           <div>
             <img
               src="/file_0000000045d0821180988036e39a5ebd.png"
-              alt="Real Home Service Logo"
+              alt="RMS Real Estate Logo"
               style={{
                 display: "block",
                 width: "min(90%, 350px)",
