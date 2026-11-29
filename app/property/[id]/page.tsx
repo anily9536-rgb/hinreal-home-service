@@ -198,9 +198,11 @@ export default async function PropertyPage({
         </p>
 
         <PropertyImageGallery
-          images={property.images}
-          title={property.title}
-          height={400}
+  images={property.images}
+  title={property.title}
+  height={400}
+  priority
+
         />
 
         <h2>
