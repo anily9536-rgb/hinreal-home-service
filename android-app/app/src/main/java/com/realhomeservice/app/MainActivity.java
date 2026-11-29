@@ -16,6 +16,10 @@ import android.net.Uri;
 import android.print.PrintManager;
 import android.print.PrintDocumentAdapter;
 import android.content.Context;
+import android.widget.Button;
+import android.view.View;
+import android.view.Gravity;
+import android.widget.FrameLayout;
 
 import java.util.ArrayList;
 
@@ -25,20 +29,52 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private Button backButton;
+    private boolean printPending = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        FrameLayout root = new FrameLayout(this);
+
         webView = new WebView(this);
-        setContentView(webView);
+        root.addView(webView);
+
+        backButton = new Button(this);
+        backButton.setText("BACK TO ADMIN");
+        backButton.setTextSize(14);
+        backButton.setVisibility(View.GONE);
+
+        FrameLayout.LayoutParams buttonParams =
+            new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
+            );
+
+        buttonParams.bottomMargin = 25;
+        root.addView(backButton, buttonParams);
+
+        setContentView(root);
+
+        backButton.setOnClickListener(v -> {
+            backButton.setVisibility(View.GONE);
+
+            if (webView != null) {
+                if (webView.canGoBack()) {
+                    webView.goBack();
+                } else {
+                    webView.loadUrl(BuildConfig.START_URL);
+                }
+            }
+        });
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
 
-        // Android print bridge
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void printBill() {
@@ -54,11 +90,15 @@ public class MainActivity extends Activity {
             ) {
                 String url = request.getUrl().toString();
 
-                if (url.startsWith("https://real-home-service.vercel.app/")) {
+                if (url.startsWith(
+                    "https://real-home-service.vercel.app/"
+                )) {
                     return false;
                 }
 
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                startActivity(
+                    new Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                );
                 return true;
             }
 
@@ -66,7 +106,6 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
 
-                // Route website print button to Android print preview
                 view.evaluateJavascript(
                     "(function() {" +
                     "window.print = function() {" +
@@ -127,10 +166,26 @@ public class MainActivity extends Activity {
             PrintDocumentAdapter printAdapter =
                 webView.createPrintDocumentAdapter(jobName);
 
+            printPending = true;
+
             printManager.print(jobName, printAdapter, null);
 
         } catch (Exception e) {
+            printPending = false;
             e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (printPending) {
+            printPending = false;
+
+            if (backButton != null) {
+                backButton.setVisibility(View.VISIBLE);
+            }
         }
     }
 
@@ -150,7 +205,9 @@ public class MainActivity extends Activity {
                     ArrayList<Uri> selectedUris = new ArrayList<>();
 
                     for (int i = 0; i < clipData.getItemCount(); i++) {
-                        selectedUris.add(clipData.getItemAt(i).getUri());
+                        selectedUris.add(
+                            clipData.getItemAt(i).getUri()
+                        );
                     }
 
                     results = selectedUris.toArray(new Uri[0]);
@@ -169,8 +226,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Return to the previous website page when available.
-        // Do not close the Admin APK when there is no page history.
+        if (backButton != null &&
+            backButton.getVisibility() == View.VISIBLE) {
+            backButton.setVisibility(View.GONE);
+            return;
+        }
+
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         }
