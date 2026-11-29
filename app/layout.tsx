@@ -8,6 +8,10 @@ const SITE_URL = "https://real-home-service.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
+  verification: {
+    google: "am0GcFsS7Aq1vKEjvrmF91GL328Nc1l1fInZmdk3_0M",
+  },
+
   title: {
     default: "Real Home Service | Buy, Sell & Rent Property in Ahmedabad",
     template: "%s | Real Home Service Ahmedabad",
