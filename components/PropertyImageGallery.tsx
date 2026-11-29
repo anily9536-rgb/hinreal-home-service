@@ -138,9 +138,10 @@ export default function PropertyImageGallery({
               src={photos[active]}
               alt={`${title} photo ${active + 1}`}
               style={{
-                maxWidth: "85%",
-                maxHeight: "65vh",
-                objectFit: "contain",
+                width: "100%",
+maxWidth: "1400px",
+height: "78vh",
+objectFit: "contain",
               }}
             />
 
