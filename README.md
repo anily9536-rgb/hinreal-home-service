@@ -1,4 +1,4 @@
-# Real Home Service
+# RMS Real Estate
 
 Next.js + Supabase property marketplace.
 
