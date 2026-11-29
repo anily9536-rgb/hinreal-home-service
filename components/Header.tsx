@@ -121,16 +121,19 @@ export default function Header() {
           }}
         >
           <img
-            src="/customer-logo.png"
-            alt="Real Home Service logo"
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              objectFit: "cover",
-              flexShrink: 0,
-              border: "2px solid #C9A34A",
-            }}
+  src="/customer-logo.png"
+  alt="Real Home Service logo"
+  width={44}
+  height={44}
+  style={{
+    width: 44,
+    height: 44,
+    borderRadius: "50%",
+    objectFit: "cover",
+    flexShrink: 0,
+    border: "2px solid #C9A34A",
+  }}
+/>
           />
           Real Home Service
         </Link>
