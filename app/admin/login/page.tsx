@@ -106,7 +106,7 @@ export default function AdminLoginPage() {
         >
           <img
             src="/admin-logo.png"
-            alt="Real Home Service Logo"
+            alt="RMS Real Estate Logo"
             style={{
               width: "76px",
               height: "76px",
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
                 lineHeight: 1.2,
               }}
             >
-              Real Home Service
+              RMS Real Estate
             </h1>
 
             <p
@@ -365,7 +365,7 @@ export default function AdminLoginPage() {
             marginTop: "10px",
           }}
         >
-          © {new Date().getFullYear()} Real Home Service. All Rights Reserved.
+          © {new Date().getFullYear()} RMS Real Estate. All Rights Reserved.
         </p>
       </section>
     </main>
