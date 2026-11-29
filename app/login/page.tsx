@@ -96,7 +96,7 @@ export default function LoginPage() {
         >
           <img
             src="/customer-logo.png"
-            alt="Real Home Service Logo"
+            alt="RMS Real Estate Logo"
             style={{
               width: "76px",
               height: "76px",
@@ -120,7 +120,7 @@ export default function LoginPage() {
                 lineHeight: 1.2,
               }}
             >
-              Real Home Service
+              RMS Real Estate
             </h1>
 
             <p
@@ -175,7 +175,7 @@ export default function LoginPage() {
                 fontSize: "13px",
               }}
             >
-              Welcome to Real Home Service
+              Welcome to RMS Real Estate
             </p>
           </div>
 
