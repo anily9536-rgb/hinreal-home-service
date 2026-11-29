@@ -30,25 +30,11 @@ export default async function PropertyPage({
       <main className="container">
         <h1>{property.title}</h1>
 <p><strong>Property ID:</strong> {property.property_code}</p>
-        {property.images?.length > 0 && (
-          <div>
-            {property.images.map((image: string, index: number) => (
-              <img
-                key={index}
-                src={image}
-                alt={`${property.title} - ${index + 1}`}
-                style={{
-                  width: "100%",
-                  maxWidth: "800px",
-                  height: "400px",
-                  objectFit: "cover",
-                  borderRadius: "10px",
-                  marginBottom: "15px",
-                }}
-              />
-            ))}
-          </div>
-        )}
+        <PropertyImageGallery
+  images={property.images}
+  title={property.title}
+  height={400}
+/>
 
         <h2>₹ {property.price}</h2>
 
