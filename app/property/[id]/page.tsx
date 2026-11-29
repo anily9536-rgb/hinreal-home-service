@@ -95,7 +95,7 @@ export async function generateMetadata({
       type: "website",
       locale: "en_IN",
       url: canonical,
-      siteName: "Real Home Service",
+      siteName: "RMS Real Estate",
       title,
       description,
       ...(images.length > 0
