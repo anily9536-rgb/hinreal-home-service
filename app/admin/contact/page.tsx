@@ -61,7 +61,7 @@ export default function AdminContactPage() {
         }}>
           <h2>Company Details</h2>
 
-          <p><strong>Company:</strong> Real Home Service</p>
+          <p><strong>Company:</strong> RMS Real Estate</p>
 
           <p>
             <strong>Email:</strong>{" "}
