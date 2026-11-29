@@ -383,8 +383,7 @@ export default function LoginPage() {
             fontSize: "11px",
             marginTop: "10px",
           }}
-        >
-          © {new Date().getFullYear()} Real Home Service. All Rights Reserved.
+        >© {new Date().getFullYear()} RMS Real Estate. All Rights Reserved.
         </p>
       </section>
     </main>
