@@ -53,18 +53,11 @@ export default async function CategoryPage({
         <div className="property-grid">
           {properties?.map((property) => (
             <article className="property-card" key={property.id}>
-              {property.images?.[0] && (
-                <img
-                  src={property.images[0]}
-                  alt={property.title || "Property"}
-                  style={{
-                    width: "100%",
-                    height: 220,
-                    objectFit: "cover",
-                    borderRadius: 8,
-                  }}
-                />
-              )}
+              <PropertyImageGallery
+  images={property.images}
+  title={property.title}
+  height={220}
+/>
 
               <h2>{property.title}</h2>
 <p><strong>Property ID:</strong> {property.property_code}</p>
