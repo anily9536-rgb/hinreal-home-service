@@ -9,10 +9,10 @@ export default function AboutPage() {
       <Header />
 
       <main className="container" style={{ padding: "30px 20px" }}>
-        <h1>About Real Home Service</h1>
+        <h1>About RMS Real Estate</h1>
 
         <p>
-          Welcome to Real Home Service, your trusted
+          Welcome to RMS Real Estate, your trusted
           platform for buying, selling and renting
           properties.
         </p>
