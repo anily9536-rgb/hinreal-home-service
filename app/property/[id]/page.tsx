@@ -23,8 +23,8 @@ const getProperty = cache(async (id: string) => {
 
   if (error || !data) return null;
 
-  return data;
-}
+    return data;
+});
 
 // SEO Metadata for every property
 export async function generateMetadata({
