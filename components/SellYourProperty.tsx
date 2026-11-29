@@ -223,7 +223,7 @@ setMessage(errorMessage || "Submission failed. Please try again.");
         </h2>
 
         <p style={{ color: "#fff" }}>
-          List your property with Real Home Service
+          List your property with RMS Real Estate
         </p>
 
         <button
