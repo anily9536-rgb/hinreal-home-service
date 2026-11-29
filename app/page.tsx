@@ -76,7 +76,7 @@ const showcaseContent = [
     title: "Your Dream Property, Our Priority",
     subtitle: "Find Your Perfect Place to Call Home",
     description:
-      "Step into a world where elegance meets comfort. At Real Home Service, we bring you carefully selected residential homes, luxurious villas, modern apartments and premium commercial spaces. Every property represents an opportunity to build your future, create lasting memories and make a smart investment. Discover exceptional spaces, explore prime locations and let us help you find a place that truly feels like your own. Your dream lifestyle begins here.",
+      "Step into a world where elegance meets comfort. At RMS Real Estate, we bring you carefully selected residential homes, luxurious villas, modern apartments and premium commercial spaces. Every property represents an opportunity to build your future, create lasting memories and make a smart investment. Discover exceptional spaces, explore prime locations and let us help you find a place that truly feels like your own. Your dream lifestyle begins here.",
   },
   {
     title: "Your Dream Property, Our Priority",
@@ -252,7 +252,7 @@ export default function Home() {
         >
           <img
             src="/logo.png"
-            alt="Real Home Service Logo"
+            alt="RMS Real Estate Logo"
             width={140}
             height={140}
             loading="eager"
@@ -409,7 +409,7 @@ export default function Home() {
               fontWeight: 800,
             }}
           >
-            REAL HOME SERVICE
+            RMS Real Estate
           </p>
 
           <h2
