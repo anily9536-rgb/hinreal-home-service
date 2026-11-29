@@ -11,7 +11,7 @@ export default function PrivacyPage() {
         <h1>Privacy Policy</h1>
 
         <p>
-          Welcome to Real Home Service. Your privacy
+          Welcome to RMS Real Estate. Your privacy
           is important to us.
         </p>
 
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         <h2>6. Contact Us</h2>
         <p>
           For privacy-related questions, please contact
-          the Real Home Service support team.
+          the RMS Real Estate support team.
         </p>
 
         <p>
