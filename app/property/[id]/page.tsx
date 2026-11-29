@@ -37,7 +37,7 @@ export async function generateMetadata({
 
   if (!property) {
     return {
-      title: "Property Not Found | Real Home Service",
+      title: "Property Not Found | RMS Real Estate",
       robots: {
         index: false,
         follow: false,
@@ -54,11 +54,11 @@ export async function generateMetadata({
       ? "for Rent"
       : "for Sale";
 
-  const title = `${propertyTitle} ${listingLabel} in ${location}, Ahmedabad | Real Home Service`;
+  const title = `${propertyTitle} ${listingLabel} in ${location}, Ahmedabad | RMS Real Estate`;
 
   const rawDescription =
     property.description ||
-    `${propertyType} ${listingLabel} in ${location}, Ahmedabad. Contact Real Home Service for property details.`;
+    `${propertyType} ${listingLabel} in ${location}, Ahmedabad. Contact RMS Real Estate for property details.`;
 
   const description =
     String(rawDescription).length > 155
@@ -84,7 +84,7 @@ export async function generateMetadata({
       `${location} property`,
       "Real Estate Ahmedabad",
       "Property in Ahmedabad",
-      "Real Home Service",
+      "RMS Real Estate",
     ],
 
     alternates: {
@@ -154,7 +154,7 @@ export default async function PropertyPage({
     name: property.title,
     identifier: {
   "@type": "PropertyValue",
-  propertyID: "Real Home Service Property Code",
+  propertyID: "RMS Real Estate Property Code",
   value: String(property.property_code || property.id),
 },
     description:
