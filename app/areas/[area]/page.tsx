@@ -1,5 +1,4 @@
 
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,13 +16,13 @@ const areas: Record<
   chandkheda: {
     name: "Chandkheda",
     description:
-      "Chandkheda Ahmedabad ka ek residential area hai. Yahan ghar, flat aur residential property kharidne ya rent par lene ki jankari ke liye Real Home Service se sampark kar sakte hain.",
+      "Chandkheda Ahmedabad ka ek residential area hai. Yahan ghar, flat aur residential property kharidne ya rent par lene ki jankari ke liye RMS Real Estate se sampark kar sakte hain.",
     nearby: ["Motera", "Sabarmati", "Tragad"],
   },
   motera: {
     name: "Motera",
     description:
-      "Motera Ahmedabad ka ek jaana-pehchana residential locality hai. Yahan residential aur commercial property ki jankari ke liye Real Home Service se sampark karein.",
+      "Motera Ahmedabad ka ek jaana-pehchana residential locality hai. Yahan residential aur commercial property ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Chandkheda", "Sabarmati", "Koteshwar"],
   },
   sabarmati: {
@@ -35,19 +34,19 @@ const areas: Record<
   ranip: {
     name: "Ranip",
     description:
-      "Ranip Ahmedabad ka residential area hai. Yahan ghar aur anya property options ke baare mein jankari ke liye Real Home Service madad kar sakta hai.",
+      "Ranip Ahmedabad ka residential area hai. Yahan ghar aur anya property options ke baare mein jankari ke liye RMS Real Estate madad kar sakta hai.",
     nearby: ["Sabarmati", "Naranpura", "Vadaj"],
   },
   naranpura: {
     name: "Naranpura",
     description:
-      "Naranpura Ahmedabad ka established residential locality hai. Yahan property buying aur renting se judi jankari ke liye Real Home Service se sampark karein.",
+      "Naranpura Ahmedabad ka established residential locality hai. Yahan property buying aur renting se judi jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Ranip", "Vadaj", "Navrangpura"],
   },
   vadaj: {
     name: "Vadaj",
     description:
-      "Vadaj Ahmedabad ka ek residential locality hai. Is area mein available property options ki jankari ke liye Real Home Service se sampark kar sakte hain.",
+      "Vadaj Ahmedabad ka ek residential locality hai. Is area mein available property options ki jankari ke liye RMS Real Estate se sampark kar sakte hain.",
     nearby: ["Naranpura", "Ranip", "Usmanpura"],
   },
   navrangpura: {
@@ -59,13 +58,13 @@ const areas: Record<
   usmanpura: {
     name: "Usmanpura",
     description:
-      "Usmanpura Ahmedabad ka central area hai. Yahan property kharidne ya rent par lene ke liye Real Home Service se jankari le sakte hain.",
+      "Usmanpura Ahmedabad ka central area hai. Yahan property kharidne ya rent par lene ke liye RMS Real Estate se jankari le sakte hain.",
     nearby: ["Navrangpura", "Vadaj", "Ashram Road"],
   },
   paldi: {
     name: "Paldi",
     description:
-      "Paldi Ahmedabad ka residential aur commercial locality hai. Yahan property options ke baare mein jankari ke liye Real Home Service se sampark karein.",
+      "Paldi Ahmedabad ka residential aur commercial locality hai. Yahan property options ke baare mein jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Vasna", "Navrangpura", "Juhapura"],
   },
   vasna: {
@@ -77,13 +76,13 @@ const areas: Record<
   juhapura: {
     name: "Juhapura",
     description:
-      "Juhapura Ahmedabad ka ek bada residential locality hai. Yahan property buying aur renting se judi jankari ke liye Real Home Service se sampark karein.",
+      "Juhapura Ahmedabad ka ek bada residential locality hai. Yahan property buying aur renting se judi jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Vasna", "Makarba", "Prahlad Nagar"],
   },
   satellite: {
     name: "Satellite",
     description:
-      "Satellite Ahmedabad ka popular residential locality hai. Yahan residential aur commercial property ki jankari ke liye Real Home Service se sampark karein.",
+      "Satellite Ahmedabad ka popular residential locality hai. Yahan residential aur commercial property ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Bodakdev", "Vastrapur", "Prahlad Nagar"],
   },
   "prahlad-nagar": {
@@ -95,13 +94,13 @@ const areas: Record<
   makarba: {
     name: "Makarba",
     description:
-      "Makarba Ahmedabad ka developing residential aur commercial locality hai. Is area mein property options ki jankari ke liye Real Home Service se sampark karein.",
+      "Makarba Ahmedabad ka developing residential aur commercial locality hai. Is area mein property options ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Prahlad Nagar", "Juhapura", "SG Highway"],
   },
   vastrapur: {
     name: "Vastrapur",
     description:
-      "Vastrapur Ahmedabad ka well-known residential locality hai. Yahan ghar aur flat ki property information ke liye Real Home Service se sampark karein.",
+      "Vastrapur Ahmedabad ka well-known residential locality hai. Yahan ghar aur flat ki property information ke liye RMS Real Estate se sampark karein.",
     nearby: ["Satellite", "Bodakdev", "Thaltej"],
   },
   bodakdev: {
@@ -113,73 +112,73 @@ const areas: Record<
   thaltej: {
     name: "Thaltej",
     description:
-      "Thaltej Ahmedabad ka important residential locality hai. Yahan property options aur real estate assistance ke liye Real Home Service se sampark karein.",
+      "Thaltej Ahmedabad ka important residential locality hai. Yahan property options aur real estate assistance ke liye RMS Real Estate se sampark karein.",
     nearby: ["Bodakdev", "Shilaj", "SG Highway"],
   },
   shilaj: {
     name: "Shilaj",
     description:
-      "Shilaj Ahmedabad ke western side ka residential area hai. Yahan property buying aur renting ki jankari ke liye Real Home Service se sampark karein.",
+      "Shilaj Ahmedabad ke western side ka residential area hai. Yahan property buying aur renting ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Thaltej", "Shela", "South Bopal"],
   },
   "sg-highway": {
     name: "SG Highway",
     description:
-      "SG Highway Ahmedabad ka important commercial aur residential corridor hai. Is area mein property information ke liye Real Home Service se sampark karein.",
+      "SG Highway Ahmedabad ka important commercial aur residential corridor hai. Is area mein property information ke liye RMS Real Estate se sampark karein.",
     nearby: ["Thaltej", "Prahlad Nagar", "Bodakdev"],
   },
   bopal: {
     name: "Bopal",
     description:
-      "Bopal Ahmedabad ka popular residential locality hai. Yahan ghar, flat aur anya property options ki jankari ke liye Real Home Service se sampark karein.",
+      "Bopal Ahmedabad ka popular residential locality hai. Yahan ghar, flat aur anya property options ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["South Bopal", "Ghuma", "Shela"],
   },
   "south-bopal": {
     name: "South Bopal",
     description:
-      "South Bopal Ahmedabad ka residential locality hai. Yahan property buying aur renting ke options ki jankari ke liye Real Home Service se sampark karein.",
+      "South Bopal Ahmedabad ka residential locality hai. Yahan property buying aur renting ke options ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Bopal", "Shela", "Ghuma"],
   },
   shela: {
     name: "Shela",
     description:
-      "Shela Ahmedabad ke western side ka residential locality hai. Yahan residential property ki jankari aur assistance ke liye Real Home Service se sampark karein.",
+      "Shela Ahmedabad ke western side ka residential locality hai. Yahan residential property ki jankari aur assistance ke liye RMS Real Estate se sampark karein.",
     nearby: ["South Bopal", "Bopal", "Shilaj"],
   },
   ghuma: {
     name: "Ghuma",
     description:
-      "Ghuma Ahmedabad ke Bopal-South Bopal area ke paas sthit locality hai. Yahan property options ki jankari ke liye Real Home Service se sampark karein.",
+      "Ghuma Ahmedabad ke Bopal-South Bopal area ke paas sthit locality hai. Yahan property options ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Bopal", "South Bopal", "Shela"],
   },
   gota: {
     name: "Gota",
     description:
-      "Gota Ahmedabad ka residential locality hai. Yahan ghar, flat aur anya property options ke baare mein jankari ke liye Real Home Service se sampark karein.",
+      "Gota Ahmedabad ka residential locality hai. Yahan ghar, flat aur anya property options ke baare mein jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Chandlodia", "Jagatpur", "Tragad"],
   },
   jagatpur: {
     name: "Jagatpur",
     description:
-      "Jagatpur Ahmedabad ka developing residential locality hai. Yahan property buying aur renting ki jankari ke liye Real Home Service se sampark karein.",
+      "Jagatpur Ahmedabad ka developing residential locality hai. Yahan property buying aur renting ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Gota", "Chandlodia", "Tragad"],
   },
   chandlodia: {
     name: "Chandlodia",
     description:
-      "Chandlodia Ahmedabad ka residential locality hai. Is area mein property options ki jankari ke liye Real Home Service se sampark karein.",
+      "Chandlodia Ahmedabad ka residential locality hai. Is area mein property options ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Gota", "Ranip", "Jagatpur"],
   },
   "science-city": {
     name: "Science City",
     description:
-      "Science City Ahmedabad ka well-known locality hai. Yahan residential aur commercial property ki jankari ke liye Real Home Service se sampark karein.",
+      "Science City Ahmedabad ka well-known locality hai. Yahan residential aur commercial property ki jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Thaltej", "Sola", "Gota"],
   },
   sola: {
     name: "Sola",
     description:
-      "Sola Ahmedabad ka residential area hai. Yahan property buying aur renting se judi jankari ke liye Real Home Service se sampark karein.",
+      "Sola Ahmedabad ka residential area hai. Yahan property buying aur renting se judi jankari ke liye RMS Real Estate se sampark karein.",
     nearby: ["Science City", "Gota", "Thaltej"],
   },
 };
@@ -199,16 +198,16 @@ export async function generateMetadata({
   if (!location) return {};
 
   return {
-    title: `${location.name} Ahmedabad Property | Real Home Service`,
-    description: `${location.description} Real Home Service Ahmedabad mein property assistance ke liye sampark karein.`,
+    title: `${location.name} Ahmedabad Property | RMS Real Estate`,
+    description: `${location.description} RMS Real Estate Ahmedabad mein property assistance ke liye sampark karein.`,
     alternates: {
       canonical: `${SITE_URL}/areas/${area}`,
     },
     openGraph: {
-      title: `${location.name} Ahmedabad Real Estate | Real Home Service`,
+      title: `${location.name} Ahmedabad Real Estate | RMS Real Estate`,
       description: location.description,
       url: `${SITE_URL}/areas/${area}`,
-      siteName: "Real Home Service",
+      siteName: "RMS Real Estate",
       type: "website",
     },
     robots: {
@@ -236,7 +235,7 @@ export default async function AreaPage({
     url: `${SITE_URL}/areas/${area}`,
     isPartOf: {
       "@type": "WebSite",
-      name: "Real Home Service",
+      name: "RMS Real Estate",
       url: SITE_URL,
     },
   };
@@ -259,7 +258,7 @@ export default async function AreaPage({
       />
 
       <p style={{ color: "#987323", fontWeight: 600 }}>
-        Real Home Service / Ahmedabad / {location.name}
+        RMS Real Estate / Ahmedabad / {location.name}
       </p>
 
       <h1 style={{ fontSize: "30px", fontWeight: 700 }}>
@@ -275,7 +274,7 @@ export default async function AreaPage({
       <p>
         Agar aap {location.name} mein property kharidna ya rent par lena
         chahte hain, to property ka type, budget aur location ki
-        requirements ke saath Real Home Service se sampark karein.
+        requirements ke saath RMS Real Estate se sampark karein.
       </p>
 
       <h2 style={{ fontSize: "22px", marginTop: "28px" }}>
@@ -284,9 +283,7 @@ export default async function AreaPage({
 
       <ul>
         {location.nearby.map((nearby) => (
-          <li key={nearby}>
-            {nearby}
-          </li>
+          <li key={nearby}>{nearby}</li>
         ))}
       </ul>
 
@@ -300,7 +297,14 @@ export default async function AreaPage({
         upload hone par website par update ki jayengi.
       </p>
 
-      <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "25px" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "14px",
+          flexWrap: "wrap",
+          marginTop: "25px",
+        }}
+      >
         <Link
           href="/contact"
           style={{
