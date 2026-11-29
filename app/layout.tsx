@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
   title: {
     default: "RMS Real Estate | Buy, Sell & Rent Property in Ahmedabad",
-    template: "%s | Real Home Service Ahmedabad",
+    template: "%s | RMS Real Estate Ahmedabad",
   },
 
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "Villas in Ahmedabad",
     "Buy Property Ahmedabad",
     "Rent Property Ahmedabad",
-    "Real Home Service",
+    "RMS Real Estate",
   ],
 
   alternates: {
