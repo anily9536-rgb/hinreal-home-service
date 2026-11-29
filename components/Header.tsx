@@ -122,7 +122,7 @@ export default function Header() {
         >
           <img
   src="/customer-logo.png"
-  alt="Real Home Service logo"
+  alt="RMS Real Estate logo"
   width={44}
   height={44}
   style={{
@@ -134,8 +134,7 @@ export default function Header() {
     border: "2px solid #C9A34A",
   }}
 />
-          
-          Real Home Service
+          RMS Real Estate
         </Link>
 
         <div className="desktop-links">
