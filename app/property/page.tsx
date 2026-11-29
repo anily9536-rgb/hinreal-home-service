@@ -2,6 +2,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
+import PropertyImageGallery from "@/components/PropertyImageGallery";
 import Link from "next/link";
 
 export default async function PropertyPage() {
