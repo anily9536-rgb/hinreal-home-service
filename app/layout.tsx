@@ -38,6 +38,12 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
 
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+
   openGraph: {
     type: "website",
     locale: "en_IN",
