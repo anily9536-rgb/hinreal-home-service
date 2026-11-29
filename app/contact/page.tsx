@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
 
-const companyName = "Real Home Service";
+const companyName = "RMS Real Estate";
 const companyEmail = "anily9536@gmail.com";
 const companyPhone = "9173086572";
 
@@ -58,7 +58,7 @@ export default function ContactPage() {
             <h1>Contact Us</h1>
 
             <p>
-              Real Home Service में आपका स्वागत है।
+              RMS Real Estate में आपका स्वागत है।
               Property से जुड़ी जानकारी के लिए हमसे संपर्क करें।
             </p>
 
