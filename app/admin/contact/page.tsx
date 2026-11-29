@@ -51,7 +51,7 @@ export default function AdminContactPage() {
       <main className="container" style={{ padding: "30px 20px" }}>
         <h1>Admin Contact</h1>
 
-        <p>Real Home Service - Company Contact Details</p>
+        <p>RMS Real Estate - Company Contact Details</p>
 
         <section style={{
           border: "1px solid #ddd",
