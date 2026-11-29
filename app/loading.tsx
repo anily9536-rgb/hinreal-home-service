@@ -4,7 +4,7 @@ export default function Loading() {
   return (
     <div className="loading-container">
       <div className="loader"></div>
-      <h2>Real Home Service</h2>
+      <h2>RMS Real Estate</h2>
       <p>Please wait, loading...</p>
 
       <style jsx>{`
