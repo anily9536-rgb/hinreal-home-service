@@ -50,7 +50,7 @@ export default function AdminHeader() {
         }}>
           <img
             src="/admin-logo.png"
-            alt="Real Home Service"
+            alt="RMS Real Estate"
             style={{
               width: 46,
               height: 46,
@@ -59,7 +59,7 @@ export default function AdminHeader() {
               border: "2px solid #d6a52c"
             }}
           />
-          Real Home Service
+          RMS Real Estate
         </Link>
 
         <div className="desktop-links">
