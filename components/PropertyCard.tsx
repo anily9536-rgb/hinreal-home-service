@@ -21,7 +21,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       {propertyImage ? (
         <img
           src={propertyImage}
-          alt={property.title || "Real Home Service Property"}
+          alt={property.title || "RMS Real Estate Property"}
           width={800}
           height={600}
           loading="lazy"
