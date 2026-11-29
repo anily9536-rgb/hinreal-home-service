@@ -1,4 +1,4 @@
-
+import { cache } from "react";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -13,7 +13,7 @@ type PageParams = {
   id: string;
 };
 
-async function getProperty(id: string) {
+const getProperty = cache(async (id: string) => {
   const { data, error } = await supabase
     .from("properties")
     .select("*")
@@ -152,6 +152,11 @@ export default async function PropertyPage({
     "@context": "https://schema.org",
     "@type": "RealEstateListing",
     name: property.title,
+    identifier: {
+  "@type": "PropertyValue",
+  propertyID: "Real Home Service Property Code",
+  value: String(property.property_code || property.id),
+},
     description:
       property.description ||
       `${property.property_type || "Property"} in ${property.locality || "Ahmedabad"}`,
