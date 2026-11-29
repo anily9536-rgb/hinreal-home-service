@@ -64,12 +64,15 @@ export default function PropertyImageGallery({
         <img
           src={photos[0]}
           alt={title || "Property"}
+          width={1200}
+          height={800}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
           }}
         />
+
         <span style={{
           position: "absolute",
           bottom: 9,
@@ -137,11 +140,13 @@ export default function PropertyImageGallery({
             <img
               src={photos[active]}
               alt={`${title} photo ${active + 1}`}
+              width={1400}
+              height={1000}
               style={{
                 width: "100%",
-maxWidth: "1400px",
-height: "78vh",
-objectFit: "contain",
+                maxWidth: "1400px",
+                height: "78vh",
+                objectFit: "contain",
               }}
             />
 
@@ -178,6 +183,8 @@ objectFit: "contain",
                 <img
                   src={photo}
                   alt={`Photo ${index + 1}`}
+                  width={65}
+                  height={55}
                   style={{
                     width: 65,
                     height: 55,
