@@ -170,7 +170,7 @@ const areas: Record<
       "Chandlodia Ahmedabad ka residential locality hai. Is area mein property options ki jankari ke liye Real Home Service se sampark karein.",
     nearby: ["Gota", "Ranip", "Jagatpur"],
   },
-  science-city: {
+  "science-city": {
     name: "Science City",
     description:
       "Science City Ahmedabad ka well-known locality hai. Yahan residential aur commercial property ki jankari ke liye Real Home Service se sampark karein.",
