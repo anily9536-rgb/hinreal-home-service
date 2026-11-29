@@ -2,6 +2,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PropertyEnquiry from "@/components/PropertyEnquiry";
+import PropertyImageGallery from "@/components/PropertyImageGallery";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import { notFound } from "next/navigation";
