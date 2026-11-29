@@ -82,7 +82,7 @@ const showcaseContent = [
     title: "Your Dream Property, Our Priority",
     subtitle: "Find Your Perfect Place to Call Home",
     description:
-      "Discover beautiful homes, premium apartments, commercial spaces and valuable land opportunities. Whether you are searching for your dream home or planning your next property purchase, Real Home Service helps you explore possibilities and find a property that suits your needs.",
+      "Discover beautiful homes, premium apartments, commercial spaces and valuable land opportunities. Whether you are searching for your dream home or planning your next property purchase, RMS Real Estate helps you explore possibilities and find a property that suits your needs.",
   },
   {
     title: "Experience the Art of Luxury Living",
@@ -106,7 +106,7 @@ const showcaseContent = [
     title: "Build Your Future on the Right Land",
     subtitle: "Discover a Place Full of Possibilities",
     description:
-      "Every great project begins with the right piece of land. Explore land opportunities for your dream home, future development or business plans. Discover different locations and possibilities with Real Home Service and take a confident step towards your property goals.",
+      "Every great project begins with the right piece of land. Explore land opportunities for your dream home, future development or business plans. Discover different locations and possibilities with RMS Real Estate and take a confident step towards your property goals.",
   },
 ];
 
