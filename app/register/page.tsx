@@ -89,7 +89,7 @@ export default function RegisterPage() {
         }}>
           <img
             src="/customer-logo.png"
-            alt="Real Home Service Logo"
+            alt="RMS Real Estate Logo"
             style={{
               width: "76px",
               height: "76px",
@@ -102,7 +102,7 @@ export default function RegisterPage() {
           />
           <div>
             <h1 style={{ margin: 0, fontSize: "clamp(21px, 5vw, 29px)", fontWeight: 900 }}>
-              Real Home Service
+              RMS Real Estate
             </h1>
             <p style={{ margin: "6px 0 0", color: "#f6d68a", fontSize: "11px", letterSpacing: "2px" }}>
               FIND YOUR DREAM PROPERTY
@@ -129,7 +129,7 @@ export default function RegisterPage() {
               CUSTOMER REGISTER
             </h2>
             <p style={{ margin: "7px 0 0", color: "#f6d68a", fontSize: "13px" }}>
-              Create your Real Home Service account
+              Create your RMS Real Estate account
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export default function RegisterPage() {
           Your Dream Home, Our Responsibility
         </p>
         <p style={{ textAlign: "center", color: "rgba(255,255,255,0.75)", fontSize: "11px", marginTop: "10px" }}>
-          © {new Date().getFullYear()} Real Home Service. All Rights Reserved.
+          © {new Date().getFullYear()} RMS Real Estate. All Rights Reserved.
         </p>
       </section>
     </main>
