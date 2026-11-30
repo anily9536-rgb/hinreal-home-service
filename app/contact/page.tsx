@@ -8,8 +8,8 @@ import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
 
 const companyName = "RMS Real Estate";
-const companyEmail = "anily9536@gmail.com";
-const companyPhone = "9173086572";
+const companyEmail = "rmsrealestatein@gmail.com";
+const companyPhone = "8107788899";
 
 export default function ContactPage() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -43,7 +43,6 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-
       <main className="container" style={{ padding: "30px 20px" }}>
         {!checked ? (
           <p>Loading...</p>
@@ -56,7 +55,6 @@ export default function ContactPage() {
         ) : (
           <>
             <h1>Contact Us</h1>
-
             <p>
               RMS Real Estate में आपका स्वागत है।
               Property से जुड़ी जानकारी के लिए हमसे संपर्क करें।
@@ -87,7 +85,7 @@ export default function ContactPage() {
               <p>
                 <strong>Mobile:</strong>{" "}
                 <a href={`tel:${companyPhone}`}>
-                  {companyPhone}
+                  81077 88899
                 </a>
               </p>
 
@@ -100,9 +98,7 @@ export default function ContactPage() {
                 }}
               >
                 <a href={`tel:${companyPhone}`}>📞 Call Us</a>
-
                 <a href={`mailto:${companyEmail}`}>✉️ Email Us</a>
-
                 <a
                   href={`https://wa.me/91${companyPhone}`}
                   target="_blank"
@@ -121,7 +117,6 @@ export default function ContactPage() {
           </>
         )}
       </main>
-
       <Footer />
     </>
   );
