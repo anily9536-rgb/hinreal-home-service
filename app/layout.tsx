@@ -79,8 +79,8 @@ const businessSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/logo.png`,
-  telephone: "+919173086572",
-  email: "anily9536@gmail.com",
+  telephone: "+918107788899",
+email: "rmsrealestatein@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Ahmedabad",
