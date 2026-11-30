@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import AdminHeader from "@/components/AdminHeader";
 
-const companyEmail = "anily9536@gmail.com";
-const companyPhone = "9173086572";
+const companyEmail = "rmsrealestatein@gmail.com";
+const companyPhone = "8107788899";
 
 export default function AdminContactPage() {
   const router = useRouter();
@@ -47,10 +47,8 @@ export default function AdminContactPage() {
   return (
     <>
       <AdminHeader />
-
       <main className="container" style={{ padding: "30px 20px" }}>
         <h1>Admin Contact</h1>
-
         <p>RMS Real Estate - Company Contact Details</p>
 
         <section style={{
@@ -60,7 +58,6 @@ export default function AdminContactPage() {
           maxWidth: 600
         }}>
           <h2>Company Details</h2>
-
           <p><strong>Company:</strong> RMS Real Estate</p>
 
           <p>
@@ -73,7 +70,7 @@ export default function AdminContactPage() {
           <p>
             <strong>Mobile:</strong>{" "}
             <a href={`tel:${companyPhone}`}>
-              {companyPhone}
+              81077 88899
             </a>
           </p>
 
@@ -84,9 +81,7 @@ export default function AdminContactPage() {
             marginTop: 20
           }}>
             <a href={`tel:${companyPhone}`}>Call Us</a>
-
             <a href={`mailto:${companyEmail}`}>Email Us</a>
-
             <a
               href={`https://wa.me/91${companyPhone}`}
               target="_blank"
