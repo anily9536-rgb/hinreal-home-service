@@ -1,7 +1,10 @@
+
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export async function POST(request: Request) {
+  let createdUserId: string | null = null;
+
   try {
     const {
       fullName,
@@ -58,7 +61,7 @@ export async function POST(request: Request) {
     if (lookupError) {
       console.error("Username lookup failed:", lookupError);
       return NextResponse.json(
-        { error: "अभी Registration संभव नहीं है।" },
+        { error: "Username जाँच नहीं हो पाई।" },
         { status: 500 }
       );
     }
@@ -85,45 +88,85 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data: profileData, error: profileError } =
+    createdUserId = authData.user.id;
+
+    const { data: insertedProfile, error: profileError } =
       await supabaseAdmin
         .from("customer_profiles")
         .insert({
-          user_id: authData.user.id,
+          user_id: createdUserId,
           username: cleanUsername,
           full_name: fullName.trim(),
           phone: phone.trim(),
         })
         .select("customer_id")
-        .single();
+        .maybeSingle();
 
-    if (profileError || !profileData?.customer_id) {
+    if (profileError) {
       console.error("Profile insert failed:", profileError);
 
-      await supabaseAdmin.auth.admin.deleteUser(authData.user.id);
+      await supabaseAdmin.auth.admin.deleteUser(createdUserId);
+      createdUserId = null;
 
       return NextResponse.json(
         {
           error: "Profile insert failed",
-          code: profileError?.code,
-          message: profileError?.message,
-          details: profileError?.details,
-          hint: profileError?.hint,
+          code: profileError.code,
+          message: profileError.message,
+          details: profileError.details,
+          hint: profileError.hint,
         },
         { status: 400 }
+      );
+    }
+
+    let customerId = insertedProfile?.customer_id ?? null;
+
+    if (!customerId) {
+      const { data: savedProfile, error: verifyError } =
+        await supabaseAdmin
+          .from("customer_profiles")
+          .select("customer_id")
+          .eq("user_id", createdUserId)
+          .maybeSingle();
+
+      if (verifyError) {
+        console.error("Profile verification failed:", verifyError);
+      }
+
+      customerId = savedProfile?.customer_id ?? null;
+    }
+
+    if (!customerId) {
+      console.error(
+        "Customer ID missing for user:",
+        createdUserId
+      );
+
+      return NextResponse.json(
+        {
+          error: "Customer ID नहीं मिली।",
+          message:
+            "Profile सेव हुई है, लेकिन Customer ID वापस नहीं मिली।",
+        },
+        { status: 500 }
       );
     }
 
     return NextResponse.json(
       {
         message: "Registration सफल हुआ।",
-        customerId: profileData.customer_id,
+        customerId,
       },
       { status: 201 }
     );
 
   } catch (error) {
     console.error("Registration API error:", error);
+
+    if (createdUserId) {
+      await supabaseAdmin.auth.admin.deleteUser(createdUserId);
+    }
 
     return NextResponse.json(
       { error: "कुछ गड़बड़ हुई। दोबारा कोशिश करें।" },
