@@ -8,6 +8,7 @@ import AdminHeader from "@/components/AdminHeader";
 import Footer from "@/components/Footer";
 
 type Customer = {
+  customer_id: string | number | null;
   user_id: string;
   full_name: string | null;
   username: string | null;
@@ -46,13 +47,13 @@ export default function CustomersPage() {
         const result = await response.json();
 
         if (response.status === 401 || response.status === 403) {
-  setMessage(
-    `Access Error (${response.status}): ${
-      result.error || "Admin permission verify nahi hui."
-    }`
-  );
-  return;
-}
+          setMessage(
+            `Access Error (${response.status}): ${
+              result.error || "Admin permission verify nahi hui."
+            }`
+          );
+          return;
+        }
 
         if (!response.ok) {
           setMessage(
@@ -76,6 +77,7 @@ export default function CustomersPage() {
     const query = search.toLowerCase().trim();
 
     return (
+      String(customer.customer_id || "").toLowerCase().includes(query) ||
       String(customer.full_name || "").toLowerCase().includes(query) ||
       String(customer.username || "").toLowerCase().includes(query) ||
       String(customer.phone || "").includes(query)
@@ -86,24 +88,28 @@ export default function CustomersPage() {
     <>
       <AdminHeader />
 
-      <main style={{
-        minHeight: "70vh",
-        padding: "22px 14px",
-        background: "#f3f6fb",
-        color: "#102b50"
-      }}>
+      <main
+        style={{
+          minHeight: "70vh",
+          padding: "22px 14px",
+          background: "#f3f6fb",
+          color: "#102b50",
+        }}
+      >
         <div style={{ maxWidth: 1100, margin: "auto" }}>
           <h1 style={{ color: "#102b55" }}>
             Customer Registration Records
           </h1>
 
-          <div style={{
-            background: "linear-gradient(120deg,#102b55,#1d5595)",
-            color: "white",
-            padding: 20,
-            borderRadius: 14,
-            marginBottom: 20
-          }}>
+          <div
+            style={{
+              background: "linear-gradient(120deg,#102b55,#1d5595)",
+              color: "white",
+              padding: 20,
+              borderRadius: 14,
+              marginBottom: 20,
+            }}
+          >
             <h2 style={{ margin: 0 }}>Total Registered Customers</h2>
             <p style={{ fontSize: 30, fontWeight: 900, margin: "8px 0 0" }}>
               {customers.length}
@@ -112,7 +118,7 @@ export default function CustomersPage() {
 
           <input
             type="search"
-            placeholder="Name, Username ya Mobile se search karein"
+            placeholder="Customer ID, Name, Username ya Mobile se search karein"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{
@@ -124,7 +130,7 @@ export default function CustomersPage() {
               fontSize: 16,
               marginBottom: 20,
               background: "white",
-              color: "#102b50"
+              color: "#102b50",
             }}
           />
 
@@ -135,34 +141,55 @@ export default function CustomersPage() {
           ) : filteredCustomers.length === 0 ? (
             <p>Koi customer record nahi mila.</p>
           ) : (
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
-              gap: 15
-            }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
+                gap: 15,
+              }}
+            >
               {filteredCustomers.map((customer) => {
                 const phone = String(customer.phone || "")
                   .replace(/[^\d+]/g, "");
 
                 return (
-                  <div key={customer.user_id} style={{
-                    background: "white",
-                    border: "1px solid #dbe3ee",
-                    borderTop: "4px solid #d6a52c",
-                    borderRadius: 13,
-                    padding: 18,
-                    boxShadow: "0 4px 14px rgba(15,23,42,0.07)"
-                  }}>
-                    <h3 style={{
-                      marginTop: 0,
-                      color: "#102b55",
-                      overflowWrap: "anywhere"
-                    }}>
+                  <div
+                    key={customer.user_id}
+                    style={{
+                      background: "white",
+                      border: "1px solid #dbe3ee",
+                      borderTop: "4px solid #d6a52c",
+                      borderRadius: 13,
+                      padding: 18,
+                      boxShadow: "0 4px 14px rgba(15,23,42,0.07)",
+                    }}
+                  >
+                    <p
+                      style={{
+                        background: "#102b55",
+                        color: "white",
+                        padding: "10px 12px",
+                        borderRadius: 8,
+                        fontWeight: 800,
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      Customer ID: {customer.customer_id ?? "Not available"}
+                    </p>
+
+                    <h3
+                      style={{
+                        marginTop: 12,
+                        color: "#102b55",
+                        overflowWrap: "anywhere",
+                      }}
+                    >
                       {customer.full_name || "Name unavailable"}
                     </h3>
 
                     <p><b>Username:</b> {customer.username || "-"}</p>
                     <p><b>Mobile:</b> {customer.phone || "Not provided"}</p>
+
                     <p>
                       <b>Registration Date:</b>{" "}
                       {customer.created_at
@@ -181,7 +208,7 @@ export default function CustomersPage() {
                           color: "white",
                           borderRadius: 8,
                           textDecoration: "none",
-                          fontWeight: 800
+                          fontWeight: 800,
                         }}
                       >
                         📞 Call Customer
