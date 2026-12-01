@@ -19,15 +19,10 @@ export async function POST(request: Request) {
       !confirmPassword
     ) {
       return NextResponse.json(
-  {
-    error: "Profile insert failed",
-    code: profileError?.code,
-    message: profileError?.message,
-    details: profileError?.details,
-    hint: profileError?.hint,
-  },
-  { status: 400 }
-);
+        { error: "सभी जानकारी भरना जरूरी है।" },
+        { status: 400 }
+      );
+    }
 
     if (!/^[A-Za-z0-9]{3,20}$/.test(username)) {
       return NextResponse.json(
@@ -105,12 +100,16 @@ export async function POST(request: Request) {
     if (profileError || !profileData?.customer_id) {
       console.error("Profile insert failed:", profileError);
 
-      await supabaseAdmin.auth.admin.deleteUser(
-        authData.user.id
-      );
+      await supabaseAdmin.auth.admin.deleteUser(authData.user.id);
 
       return NextResponse.json(
-        { error: "Customer ID या Profile सेव नहीं हो पाई।" },
+        {
+          error: "Profile insert failed",
+          code: profileError?.code,
+          message: profileError?.message,
+          details: profileError?.details,
+          hint: profileError?.hint,
+        },
         { status: 400 }
       );
     }
