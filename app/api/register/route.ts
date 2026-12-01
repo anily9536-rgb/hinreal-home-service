@@ -101,7 +101,7 @@ export async function POST(request: Request) {
         await supabaseAdmin
           .from("customer_profiles")
           .select("customer_id")
-          .eq("customer_id", customerId)
+          .eq("customer_id", String(customerId))
           .maybeSingle();
 
       if (checkError) {
@@ -117,7 +117,7 @@ export async function POST(request: Request) {
         .from("customer_profiles")
         .insert({
           user_id: createdUserId,
-          customer_id: customerId,
+          customer_id: String(customerId),
           username: cleanUsername,
           full_name: fullName.trim(),
           phone: phone.trim(),
