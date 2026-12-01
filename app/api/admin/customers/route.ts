@@ -1,5 +1,4 @@
 
-
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -34,35 +33,30 @@ export async function GET(request: Request) {
         .single();
 
     if (adminError) {
-  console.error("Admin profile lookup failed:", adminError);
+      console.error("Admin profile lookup failed:", adminError);
+      return NextResponse.json(
+        { error: "Admin profile verify nahi ho payi." },
+        { status: 500 }
+      );
+    }
 
-  return NextResponse.json(
-    { error: "Admin profile verify nahi ho payi." },
-    { status: 500 }
-  );
-}
-
-if (!adminProfile || adminProfile.role !== "admin") {
-  console.error("Admin role mismatch:", {
-    profileFound: !!adminProfile,
-    role: adminProfile?.role ?? null,
-  });
-
-  return NextResponse.json(
-    { error: "Admin profile ya role match nahi hua." },
-    { status: 403 }
-  );
-}
+    if (!adminProfile || adminProfile.role !== "admin") {
+      return NextResponse.json(
+        { error: "Admin permission nahi mili." },
+        { status: 403 }
+      );
+    }
 
     const { data: customers, error: customerError } =
       await supabaseAdmin
         .from("customer_profiles")
-        .select("user_id, full_name, username, phone, created_at")
+        .select(
+          "customer_id, user_id, full_name, username, phone, created_at"
+        )
         .order("created_at", { ascending: false });
 
     if (customerError) {
       console.error("Customer fetch error:", customerError);
-
       return NextResponse.json(
         { error: "Customer records load nahi ho paaye." },
         { status: 500 }
