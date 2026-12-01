@@ -19,10 +19,15 @@ export async function POST(request: Request) {
       !confirmPassword
     ) {
       return NextResponse.json(
-        { error: "सभी जानकारी भरना जरूरी है।" },
-        { status: 400 }
-      );
-    }
+  {
+    error: "Profile insert failed",
+    code: profileError?.code,
+    message: profileError?.message,
+    details: profileError?.details,
+    hint: profileError?.hint,
+  },
+  { status: 400 }
+);
 
     if (!/^[A-Za-z0-9]{3,20}$/.test(username)) {
       return NextResponse.json(
