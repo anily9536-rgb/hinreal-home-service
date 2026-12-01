@@ -45,12 +45,12 @@ jobs:
       - name: Rename APK files
         run: |
           mkdir -p release-apks
-          cp android-app/app/build/outputs/apk/customer/debug/*.apk release-apks/Real-Home-Service.apk
+          cp android-app/app/build/outputs/apk/customer/debug/*.apk release-apks/RMS-Real-Estate-Customer.apk
           cp android-app/app/build/outputs/apk/admin/debug/*.apk release-apks/Admin.apk
 
       - name: Upload APKs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Real-Home-Service-APKs
+          name: RMS-Real-Estate-APKs
           path: |
             release-apks/*.apk
