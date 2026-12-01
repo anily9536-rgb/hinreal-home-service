@@ -37,7 +37,11 @@ export default function RegisterPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        setMessage(result.error || "Registration नहीं हो पाया।");
+        setMessage(
+  [result.error, result.code, result.message, result.details, result.hint]
+    .filter(Boolean)
+    .join(" | ")
+);
       } else {
         setCustomerId(String(result.customerId || ""));
         setMessage("Registration सफल हुआ!");
