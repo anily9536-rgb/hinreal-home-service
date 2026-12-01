@@ -1,11 +1,7 @@
-
 import { NextResponse } from "next/server";
-import { randomInt } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export async function POST(request: Request) {
-  let createdUserId: string | null = null;
-
   try {
     const {
       fullName,
@@ -89,35 +85,11 @@ export async function POST(request: Request) {
       );
     }
 
-    createdUserId = authData.user.id;
-
-    let profileData: { customer_id: number } | null = null;
-    let profileError: any = null;
-
-    for (let attempt = 0; attempt < 30; attempt++) {
-      const customerId = randomInt(100000, 1000000);
-
-      const { data: existingId, error: checkError } =
-        await supabaseAdmin
-          .from("customer_profiles")
-          .select("customer_id")
-          .eq("customer_id", String(customerId))
-          .maybeSingle();
-
-      if (checkError) {
-        profileError = checkError;
-        break;
-      }
-
-      if (existingId) {
-        continue;
-      }
-
-      const result = await supabaseAdmin
+    const { data: profileData, error: profileError } =
+      await supabaseAdmin
         .from("customer_profiles")
         .insert({
-          user_id: createdUserId,
-          customer_id: String(customerId),
+          user_id: authData.user.id,
           username: cleanUsername,
           full_name: fullName.trim(),
           phone: phone.trim(),
@@ -125,29 +97,15 @@ export async function POST(request: Request) {
         .select("customer_id")
         .single();
 
-      if (!result.error) {
-        profileData = result.data;
-        profileError = null;
-        break;
-      }
-
-      profileError = result.error;
-
-      if (result.error.code === "23505") {
-        continue;
-      }
-
-      break;
-    }
-
     if (profileError || !profileData?.customer_id) {
       console.error("Profile insert failed:", profileError);
 
-      await supabaseAdmin.auth.admin.deleteUser(createdUserId);
-      createdUserId = null;
+      await supabaseAdmin.auth.admin.deleteUser(
+        authData.user.id
+      );
 
       return NextResponse.json(
-        { error: "Unique Customer ID या Profile सेव नहीं हो पाई।" },
+        { error: "Customer ID या Profile सेव नहीं हो पाई।" },
         { status: 400 }
       );
     }
@@ -162,10 +120,6 @@ export async function POST(request: Request) {
 
   } catch (error) {
     console.error("Registration API error:", error);
-
-    if (createdUserId) {
-      await supabaseAdmin.auth.admin.deleteUser(createdUserId);
-    }
 
     return NextResponse.json(
       { error: "कुछ गड़बड़ हुई। दोबारा कोशिश करें।" },
