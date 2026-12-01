@@ -1,4 +1,5 @@
-name: Build Customer and Admin APK
+
+name: Build RMS Real Estate Customer and Admin APK
 
 on:
   workflow_dispatch:
@@ -28,6 +29,7 @@ jobs:
         uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
         with:
           gradle-version: "8.9"
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
@@ -39,18 +41,32 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build Customer and Admin APKs
-        run: gradle -p android-app assembleCustomerDebug assembleAdminDebug
+      - name: Prepare signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android-app/app/release-key.jks
+          test -s android-app/app/release-key.jks
+
+      - name: Build signed Customer and Admin APKs
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle -p android-app assembleCustomerRelease assembleAdminRelease
 
       - name: Rename APK files
         run: |
           mkdir -p release-apks
-          cp android-app/app/build/outputs/apk/customer/debug/*.apk release-apks/RMS-Real-Estate-Customer.apk
-          cp android-app/app/build/outputs/apk/admin/debug/*.apk release-apks/Admin.apk
+          cp android-app/app/build/outputs/apk/customer/release/*.apk release-apks/RMS-Real-Estate-Customer.apk
+          cp android-app/app/build/outputs/apk/admin/release/*.apk release-apks/Admin.apk
 
       - name: Upload APKs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: RMS-Real-Estate-APKs
-          path: |
-            release-apks/*.apk
+          name: RMS-Real-Estate-Release-APKs
+          path: release-apks/*.apk
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f android-app/app/release-key.jks
