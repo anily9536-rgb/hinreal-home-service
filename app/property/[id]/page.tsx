@@ -1,4 +1,3 @@
-
 import { cache } from "react";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
@@ -19,7 +18,7 @@ const getProperty = cache(async (id: string) => {
     .from("properties")
     .select("*")
     .eq("id", id)
-    .eq("status", "approved")
+    .in("status", ["approved", "sold"])
     .single();
 
   if (error || !data) return null;
@@ -36,7 +35,6 @@ function getPropertyImages(images: unknown): string[] {
   );
 }
 
-// SEO Metadata for every property
 export async function generateMetadata({
   params,
 }: {
@@ -62,6 +60,8 @@ export async function generateMetadata({
   const listingLabel =
     property.listing_type === "Rent" ? "for Rent" : "for Sale";
 
+  const sold = property.status === "sold";
+
   const title = `${propertyTitle} ${listingLabel} in ${location}`;
 
   const rawDescription = String(
@@ -78,7 +78,6 @@ export async function generateMetadata({
       : rawDescription;
 
   const images = getPropertyImages(property.images);
-
   const canonical = `${SITE_URL}/property/${encodeURIComponent(id)}`;
 
   return {
@@ -148,6 +147,7 @@ export default async function PropertyPage({
   }
 
   const propertyImages = getPropertyImages(property.images);
+  const sold = property.status === "sold";
 
   const propertyUrl = `${SITE_URL}/property/${encodeURIComponent(id)}`;
 
@@ -182,7 +182,9 @@ export default async function PropertyPage({
             "@type": "Offer",
             price: String(property.price),
             priceCurrency: "INR",
-            availability: "https://schema.org/InStock",
+            availability: sold
+              ? "https://schema.org/SoldOut"
+              : "https://schema.org/InStock",
             url: propertyUrl,
           },
         }
@@ -205,6 +207,23 @@ export default async function PropertyPage({
 
       <main className="container">
         <h1>{property.title}</h1>
+
+        {sold && (
+          <div
+            style={{
+              color: "#ffffff",
+              backgroundColor: "#dc2626",
+              padding: "10px 16px",
+              borderRadius: 6,
+              fontWeight: "bold",
+              textAlign: "center",
+              fontSize: 20,
+              margin: "15px 0",
+            }}
+          >
+            SOLD
+          </div>
+        )}
 
         <p>
           <strong>Property ID:</strong>{" "}
@@ -256,10 +275,19 @@ export default async function PropertyPage({
           {property.description}
         </p>
 
-        <PropertyContactActions
-          phone={property.phone}
-          propertyId={String(property.id)}
-        />
+        {!sold && (
+          <PropertyContactActions
+            phone={property.phone}
+            propertyId={String(property.id)}
+          />
+        )}
+
+        {sold && (
+          <p>
+            यह प्रॉपर्टी बिक चुकी है। दूसरी उपलब्ध प्रॉपर्टी देखने के लिए
+            हमारी वेबसाइट पर जाएं।
+          </p>
+        )}
       </main>
 
       <Footer />
