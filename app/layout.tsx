@@ -4,6 +4,7 @@ import "./globals.css";
 import SessionExitHandler from "@/components/SessionExitHandler";
 
 const SITE_URL = "https://real-home-service.vercel.app";
+
 const FEATURE_IMAGE =
   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&h=630&q=85";
 
@@ -27,10 +28,6 @@ export const metadata: Metadata = {
     "Commercial Property Ahmedabad",
   ],
 
-  alternates: {
-    canonical: SITE_URL,
-  },
-
   verification: {
     google: "am0GcFsS7Aq1vKEjvrmF91GL328Nc1l1fInZmdk3_0M",
   },
@@ -49,12 +46,14 @@ export const metadata: Metadata = {
     title: "RMS Real Estate | Ahmedabad Property",
     description:
       "Buy, sell and rent properties in Ahmedabad, Gujarat.",
-    images: [{
-      url: FEATURE_IMAGE,
-      width: 1200,
-      height: 630,
-      alt: "Premium property featured by RMS Real Estate Ahmedabad",
-    }],
+    images: [
+      {
+        url: FEATURE_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Premium property featured by RMS Real Estate Ahmedabad",
+      },
+    ],
   },
 
   twitter: {
