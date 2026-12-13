@@ -41,10 +41,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
-      lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1,
     },
+
+    ...[
+      "about",
+      "contact",
+      "privacy",
+      "terms",
+      "property",
+      "sell",
+    ].map((path) => ({
+      url: `${SITE_URL}/${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
 
     ...[
       "residential",
@@ -86,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${SITE_URL}/property/${property.id}`,
         lastModified: property.created_at
           ? new Date(property.created_at)
-          : new Date(),
+          : undefined,
         changeFrequency: "weekly" as const,
         priority: 0.7,
       }))
