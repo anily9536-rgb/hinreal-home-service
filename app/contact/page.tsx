@@ -1,122 +1,77 @@
 
-"use client";
-
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { supabase } from "@/lib/supabase";
 
-const companyName = "RMS Real Estate";
+const SITE_URL = "https://real-home-service.vercel.app";
 const companyEmail = "rmsrealestatein@gmail.com";
 const companyPhone = "8107788899";
 
+export const metadata: Metadata = {
+  title: "Contact RMS Real Estate Ahmedabad",
+  description:
+    "Contact RMS Real Estate Ahmedabad for property buying, selling and rental enquiries. Call, email or WhatsApp our team.",
+  alternates: {
+    canonical: `${SITE_URL}/contact`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
 export default function ContactPage() {
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [checked, setChecked] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (mounted) {
-        setLoggedIn(!!data.session);
-        setChecked(true);
-      }
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (mounted) {
-        setLoggedIn(!!session);
-        setChecked(true);
-      }
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
-
   return (
     <>
       <Header />
+
       <main className="container" style={{ padding: "30px 20px" }}>
-        {!checked ? (
-          <p>Loading...</p>
-        ) : !loggedIn ? (
-          <section style={{ textAlign: "center", padding: 30 }}>
-            <h1>Customer Login Required</h1>
-            <p>Contact details dekhne ke liye pehle Customer Login karein.</p>
-            <Link href="/login">Customer Login</Link>
-          </section>
-        ) : (
-          <>
-            <h1>Contact Us</h1>
-            <p>
-              RMS Real Estate में आपका स्वागत है।
-              Property से जुड़ी जानकारी के लिए हमसे संपर्क करें।
-            </p>
+        <h1>Contact RMS Real Estate Ahmedabad</h1>
 
-            <section
-              style={{
-                border: "1px solid #ddd",
-                borderRadius: 12,
-                padding: 20,
-                margin: "25px 0",
-                maxWidth: 600,
-              }}
-            >
-              <h2>Company Contact Details</h2>
+        <p>
+          Property खरीदने, बेचने या किराए पर लेने की
+          जानकारी के लिए RMS Real Estate से संपर्क करें।
+        </p>
 
-              <p>
-                <strong>Company:</strong> {companyName}
-              </p>
+        <section>
+          <h2>Company Contact Details</h2>
 
-              <p>
-                <strong>Email:</strong>{" "}
-                <a href={`mailto:${companyEmail}`}>
-                  {companyEmail}
-                </a>
-              </p>
+          <p>
+            <strong>Company:</strong> RMS Real Estate
+          </p>
 
-              <p>
-                <strong>Mobile:</strong>{" "}
-                <a href={`tel:${companyPhone}`}>
-                  81077 88899
-                </a>
-              </p>
+          <p>
+            <strong>Email:</strong>{" "}
+            <a href={`mailto:${companyEmail}`}>
+              {companyEmail}
+            </a>
+          </p>
 
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 12,
-                  marginTop: 20,
-                }}
-              >
-                <a href={`tel:${companyPhone}`}>📞 Call Us</a>
-                <a href={`mailto:${companyEmail}`}>✉️ Email Us</a>
-                <a
-                  href={`https://wa.me/91${companyPhone}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </section>
+          <p>
+            <strong>Mobile:</strong>{" "}
+            <a href={`tel:${companyPhone}`}>
+              81077 88899
+            </a>
+          </p>
 
-            <h2>Send Us Your Enquiry</h2>
-            <p>
-              Enquiry submit karne ke liye Home Page par
-              available Enquiry Form ka use karein.
-            </p>
-          </>
-        )}
+          <p>
+            <a href={`https://wa.me/91${companyPhone}`}>
+              WhatsApp पर संपर्क करें
+            </a>
+          </p>
+        </section>
+
+        <section>
+          <h2>Our Services</h2>
+          <ul>
+            <li>Residential Property</li>
+            <li>Commercial Property</li>
+            <li>Property for Sale</li>
+            <li>Property for Rent</li>
+          </ul>
+        </section>
       </main>
+
       <Footer />
     </>
   );
