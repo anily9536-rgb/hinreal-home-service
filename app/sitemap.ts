@@ -7,64 +7,26 @@ const SITE_URL = "https://real-home-service.vercel.app";
 export const dynamic = "force-dynamic";
 
 const areas = [
-  "chandkheda",
-  "motera",
-  "sabarmati",
-  "ranip",
-  "naranpura",
-  "vadaj",
-  "navrangpura",
-  "usmanpura",
-  "paldi",
-  "vasna",
-  "juhapura",
-  "satellite",
-  "prahlad-nagar",
-  "makarba",
-  "vastrapur",
-  "bodakdev",
-  "thaltej",
-  "shilaj",
-  "sg-highway",
-  "bopal",
-  "south-bopal",
-  "shela",
-  "ghuma",
-  "gota",
-  "jagatpur",
-  "chandlodia",
-  "science-city",
-  "sola",
+  "chandkheda", "motera", "sabarmati", "ranip",
+  "naranpura", "vadaj", "navrangpura", "usmanpura",
+  "paldi", "vasna", "juhapura", "satellite",
+  "prahlad-nagar", "makarba", "vastrapur", "bodakdev",
+  "thaltej", "shilaj", "sg-highway", "bopal",
+  "south-bopal", "shela", "ghuma", "gota",
+  "jagatpur", "chandlodia", "science-city", "sola",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      changeFrequency: "daily",
-      priority: 1,
-    },
+    { url: SITE_URL, changeFrequency: "daily", priority: 1 },
 
-    ...[
-      "about",
-      "contact",
-      "privacy",
-      "terms",
-      "property",
-      "sell",
-    ].map((path) => ({
+    ...["about", "contact", "privacy", "terms", "property"].map((path) => ({
       url: `${SITE_URL}/${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
 
-    ...[
-      "residential",
-      "commercial",
-      "land",
-      "apartment",
-      "villa",
-    ].map((type) => ({
+    ...["residential", "commercial", "land", "apartment", "villa"].map((type) => ({
       url: `${SITE_URL}/category/${type}`,
       changeFrequency: "daily" as const,
       priority: 0.8,
