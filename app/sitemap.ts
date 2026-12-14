@@ -18,19 +18,25 @@ const areas = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, changeFrequency: "daily", priority: 1 },
+    {
+      url: SITE_URL,
+      changeFrequency: "daily",
+      priority: 1,
+    },
 
-    ...["about", "contact", "privacy", "terms", "property"].map((path) => ({
+    ...["about", "contact", "privacy", "terms"].map((path) => ({
       url: `${SITE_URL}/${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
 
-    ...["residential", "commercial", "land", "apartment", "villa"].map((type) => ({
-      url: `${SITE_URL}/category/${type}`,
-      changeFrequency: "daily" as const,
-      priority: 0.8,
-    })),
+    ...["residential", "commercial", "land", "apartment", "villa"].map(
+      (type) => ({
+        url: `${SITE_URL}/category/${type}`,
+        changeFrequency: "daily" as const,
+        priority: 0.8,
+      })
+    ),
 
     ...areas.map((area) => ({
       url: `${SITE_URL}/areas/${area}`,
@@ -46,18 +52,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data, error } = await supabase
       .from("properties")
       .select("id, created_at")
-      .eq("status", "approved")
+      .in("status", ["approved", "sold"])
       .order("created_at", { ascending: false })
       .range(start, start + pageSize - 1);
 
-    if (error || !data) {
-      console.error("Sitemap error:", error?.message);
+    if (error) {
+      console.error("Sitemap error:", error.message);
+      break;
+    }
+
+    if (!data || data.length === 0) {
       break;
     }
 
     pages.push(
       ...data.map((property) => ({
-        url: `${SITE_URL}/property/${property.id}`,
+        url: `${SITE_URL}/property/${encodeURIComponent(String(property.id))}`,
         lastModified: property.created_at
           ? new Date(property.created_at)
           : undefined,
@@ -66,7 +76,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     );
 
-    if (data.length < pageSize) break;
+    if (data.length < pageSize) {
+      break;
+    }
+
     start += pageSize;
   }
 
