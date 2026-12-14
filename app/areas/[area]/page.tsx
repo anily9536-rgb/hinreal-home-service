@@ -171,12 +171,16 @@ export async function generateMetadata({
   if (!location) {
     return {
       title: "Area Not Found",
-      robots: { index: false, follow: true },
+      robots: {
+        index: false,
+        follow: true,
+      },
     };
   }
 
-  const title = `Property in ${location.name}, Ahmedabad`;
+  const title = `Property in ${location.name}, Ahmedabad | RMS Real Estate`;
   const description = `${location.description} Contact RMS Real Estate for property details in ${location.name}, Ahmedabad.`;
+
   const canonical = `${SITE_URL}/areas/${area}`;
 
   return {
@@ -213,13 +217,17 @@ export default async function AreaPage({
   const { area } = await params;
   const location = areas[area];
 
-  if (!location) notFound();
+  if (!location) {
+    notFound();
+  }
 
   const { data: properties, error } = await supabase
     .from("properties")
-    .select("id, title, property_code, locality, property_type, price, listing_type, status")
+    .select(
+      "id, title, property_code, locality, property_type, price, listing_type, status"
+    )
     .eq("status", "approved")
-    .ilike("locality", location.name)
+    .ilike("locality", `%${location.name}%`)
     .order("created_at", { ascending: false });
 
   const structuredData = {
@@ -267,9 +275,10 @@ export default async function AreaPage({
       </h2>
 
       <p>
-        {location.name} mein property kharidne ya rent par lene ke liye
-        available listings dekhein. Property ka budget, type aur details
-        jaanne ke liye RMS Real Estate se sampark karein.
+        Find available properties in {location.name}, Ahmedabad.
+        You can explore residential homes, flats, commercial spaces
+        and other property options. Contact RMS Real Estate to ask
+        about property availability, price and viewing details.
       </p>
 
       <h2 style={{ fontSize: "22px", marginTop: "28px" }}>
@@ -277,13 +286,17 @@ export default async function AreaPage({
       </h2>
 
       {error && (
-        <p>Property listings abhi load nahi ho pa rahi hain. Kripya baad mein try karein.</p>
+        <p>
+          Property listings abhi load nahi ho pa rahi hain.
+          Kripya baad mein try karein.
+        </p>
       )}
 
       {!error && (!properties || properties.length === 0) && (
         <p>
-          Filhal {location.name} ke liye koi approved property listing nahi mili.
-          Nayi listings ke liye dobara check karein ya humse sampark karein.
+          Filhal {location.name} ke liye koi approved property listing
+          nahi mili. Nayi listings ke liye dobara check karein ya
+          humse sampark karein.
         </p>
       )}
 
@@ -307,7 +320,8 @@ export default async function AreaPage({
             <h3>{property.title}</h3>
 
             <p>
-              <strong>Property ID:</strong> {property.property_code || property.id}
+              <strong>Property ID:</strong>{" "}
+              {property.property_code || property.id}
             </p>
 
             <p>{property.locality}</p>
@@ -345,7 +359,8 @@ export default async function AreaPage({
       <ul>
         {location.nearby.map((nearby) => {
           const nearbySlug = Object.keys(areas).find(
-            (slug) => areas[slug].name.toLowerCase() === nearby.toLowerCase()
+            (slug) =>
+              areas[slug].name.toLowerCase() === nearby.toLowerCase()
           );
 
           return (
@@ -368,13 +383,24 @@ export default async function AreaPage({
         {Object.entries(areas)
           .filter(([slug]) => slug !== area)
           .map(([slug, item]) => (
-            <Link key={slug} href={`/areas/${slug}`} style={{ color: "#8a6826" }}>
+            <Link
+              key={slug}
+              href={`/areas/${slug}`}
+              style={{ color: "#8a6826" }}
+            >
               {item.name}
             </Link>
           ))}
       </div>
 
-      <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "30px" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "14px",
+          flexWrap: "wrap",
+          marginTop: "30px",
+        }}
+      >
         <Link
           href="/contact"
           style={{
