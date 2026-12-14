@@ -2,111 +2,104 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import Link from "next/link";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Link from "next/link";
 import SellYourProperty from "@/components/SellYourProperty";
-import { supabase } from "@/lib/supabase";
 import PropertyEnquiry from "@/components/PropertyEnquiry";
 import PropertyImageGallery from "@/components/PropertyImageGallery";
+import { supabase } from "@/lib/supabase";
 
 const categories = [
   {
     name: "Residential",
     slug: "residential",
     logo: "/Residential Logo.png",
-    description: "Residential Properties",
+    description: "Homes and residential properties",
   },
   {
     name: "Commercial",
     slug: "commercial",
     logo: "/commercial Logo.png",
-    description: "Shops, Offices & Commercial Spaces",
+    description: "Shops, offices and commercial spaces",
   },
   {
     name: "Land",
     slug: "land",
     logo: "/land logo.png",
-    description: "Plots & Land Properties",
+    description: "Residential plots and land",
   },
   {
     name: "Apartment",
     slug: "apartment",
     logo: "/Apartment Logo.png",
-    description: "Flats & Apartments",
+    description: "Flats and apartments",
   },
   {
     name: "Villa",
     slug: "villa",
     logo: "/Villa Logo.png",
-    description: "Independent Homes & Villas",
+    description: "Independent homes and villas",
   },
 ];
 
-const showcaseImages = [
+const areas = [
+  { name: "Chandkheda", slug: "chandkheda" },
+  { name: "Motera", slug: "motera" },
+  { name: "Sabarmati", slug: "sabarmati" },
+  { name: "Ranip", slug: "ranip" },
+  { name: "Naranpura", slug: "naranpura" },
+  { name: "Vadaj", slug: "vadaj" },
+  { name: "Navrangpura", slug: "navrangpura" },
+  { name: "Usmanpura", slug: "usmanpura" },
+  { name: "Paldi", slug: "paldi" },
+  { name: "Vasna", slug: "vasna" },
+  { name: "Juhapura", slug: "juhapura" },
+  { name: "Satellite", slug: "satellite" },
+  { name: "Prahlad Nagar", slug: "prahlad-nagar" },
+  { name: "Makarba", slug: "makarba" },
+  { name: "Vastrapur", slug: "vastrapur" },
+  { name: "Bodakdev", slug: "bodakdev" },
+  { name: "Thaltej", slug: "thaltej" },
+  { name: "Shilaj", slug: "shilaj" },
+  { name: "SG Highway", slug: "sg-highway" },
+  { name: "Bopal", slug: "bopal" },
+  { name: "South Bopal", slug: "south-bopal" },
+  { name: "Shela", slug: "shela" },
+  { name: "Ghuma", slug: "ghuma" },
+  { name: "Gota", slug: "gota" },
+  { name: "Jagatpur", slug: "jagatpur" },
+  { name: "Chandlodia", slug: "chandlodia" },
+  { name: "Science City", slug: "science-city" },
+  { name: "Sola", slug: "sola" },
+];
+
+const heroImages = [
   {
     src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
-    alt: "Luxury Dream Property",
-    priority: true,
+    alt: "Luxury residential property",
   },
   {
     src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
-    alt: "Luxury Residential Property",
+    alt: "Modern residential interior",
   },
   {
     src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=75",
-    alt: "Luxury Villa",
+    alt: "Luxury villa",
   },
   {
     src: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=75",
-    alt: "Modern Apartment",
+    alt: "Modern apartment",
   },
   {
     src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
-    alt: "Commercial Property",
+    alt: "Commercial building",
   },
   {
     src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
-    alt: "Premium Land",
-  },
-];
-
-const showcaseContent = [
-  {
-    title: "Your Dream Property, Our Priority",
-    subtitle: "Find Your Perfect Place to Call Home",
-    description:
-      "Step into a world where elegance meets comfort. At RMS Real Estate, we bring you carefully selected residential homes, luxurious villas, modern apartments and premium commercial spaces. Every property represents an opportunity to build your future, create lasting memories and make a smart investment. Discover exceptional spaces, explore prime locations and let us help you find a place that truly feels like your own. Your dream lifestyle begins here.",
-  },
-  {
-    title: "Your Dream Property, Our Priority",
-    subtitle: "Find Your Perfect Place to Call Home",
-    description:
-      "Discover beautiful homes, premium apartments, commercial spaces and valuable land opportunities. Whether you are searching for your dream home or planning your next property purchase, RMS Real Estate helps you explore possibilities and find a property that suits your needs.",
-  },
-  {
-    title: "Experience the Art of Luxury Living",
-    subtitle: "A Beautiful Villa for a Beautiful Life",
-    description:
-      "Discover elegant villas that offer privacy, spacious living and timeless beauty. Explore impressive architecture, peaceful surroundings and thoughtfully designed spaces. Find a place where your family can create wonderful memories and enjoy a lifestyle you have always imagined.",
-  },
-  {
-    title: "Modern Apartments, Better Living",
-    subtitle: "Designed Around Your Lifestyle",
-    description:
-      "Step into modern living with apartments designed for comfort, convenience and everyday elegance. Explore attractive homes, smart layouts and locations close to essential facilities. Find an apartment that makes daily life comfortable and gives you a place to truly belong.",
-  },
-  {
-    title: "The Perfect Space for Your Business",
-    subtitle: "Where Business Meets Opportunity",
-    description:
-      "Give your business the right place to grow. Explore commercial properties, office spaces and retail locations that match your business vision. Discover spaces with potential, convenient surroundings and the flexibility to support your next business milestone.",
-  },
-  {
-    title: "Build Your Future on the Right Land",
-    subtitle: "Discover a Place Full of Possibilities",
-    description:
-      "Every great project begins with the right piece of land. Explore land opportunities for your dream home, future development or business plans. Discover different locations and possibilities with RMS Real Estate and take a confident step towards your property goals.",
+    alt: "Open land and property",
   },
 ];
 
@@ -118,10 +111,10 @@ export default function Home() {
   const [area, setArea] = useState("");
 
   const [results, setResults] = useState<any[]>([]);
+  const [latestProperties, setLatestProperties] = useState<any[]>([]);
   const [searched, setSearched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [latestProperties, setLatestProperties] = useState<any[]>([]);
 
   useEffect(() => {
     async function loadLatestProperties() {
@@ -145,7 +138,7 @@ export default function Home() {
   }, []);
 
   async function searchProperties(
-    event: React.FormEvent<HTMLFormElement>
+    event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
 
@@ -153,19 +146,17 @@ export default function Home() {
     const max = maxPrice.trim() ? Number(maxPrice) : null;
 
     if (min !== null && (!Number.isFinite(min) || min < 0)) {
-      setMessage("Valid minimum price enter karein.");
+      setMessage("Please enter a valid minimum price.");
       return;
     }
 
     if (max !== null && (!Number.isFinite(max) || max < 0)) {
-      setMessage("Valid maximum price enter karein.");
+      setMessage("Please enter a valid maximum price.");
       return;
     }
 
     if (min !== null && max !== null && min > max) {
-      setMessage(
-        "Minimum price, maximum price se kam honi chahiye."
-      );
+      setMessage("Minimum price must be less than maximum price.");
       return;
     }
 
@@ -221,15 +212,13 @@ export default function Home() {
       setResults(data || []);
 
       if (!data || data.length === 0) {
-        setMessage(
-          "Aapki search ke according koi available property nahi mili."
-        );
+        setMessage("No approved properties found for your search.");
       }
     } catch (error) {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Property search nahi ho payi."
+          : "Property search could not be completed."
       );
     } finally {
       setLoading(false);
@@ -241,286 +230,208 @@ export default function Home() {
       <Header />
 
       <main>
-        {/* SAGE GREEN HERO BANNER */}
+        {/* HOMEPAGE HERO */}
         <section
-          className="hero"
           style={{
             background: "#DDE8DF",
             color: "#10264A",
+            textAlign: "center",
+            padding: "35px 18px",
             borderBottom: "4px solid #C9A34A",
           }}
         >
           <img
             src="/logo.png"
-            alt="RMS Real Estate Logo"
+            alt="RMS Real Estate Ahmedabad"
             width={140}
             height={140}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
             style={{
-              display: "block",
               width: 140,
               height: 140,
               objectFit: "contain",
-              margin: "0 auto 14px",
+              margin: "0 auto 15px",
             }}
           />
 
-          <h1 style={{ color: "#10264A" }}>
-            Find Your Dream Property
+          <h1
+            style={{
+              fontSize: "clamp(28px, 5vw, 44px)",
+              fontWeight: 900,
+              margin: "10px 0",
+            }}
+          >
+            RMS Real Estate - Find Your Dream Property in Ahmedabad
           </h1>
 
-          <p style={{ color: "#10264A" }}>
-            Explore verified properties for sale and rent.
-          </p>
-        </section>
-
-        <div
-          style={{
-            display: "flex",
-            overflowX: "auto",
-            scrollSnapType: "x mandatory",
-            gap: 20,
-            maxWidth: 1100,
-            margin: "35px auto",
-            padding: "10px 5px",
-            WebkitOverflowScrolling: "touch",
-          }}
-        >
-          {showcaseContent.map((content, index) => (
-            <section
-              key={index}
-              style={{
-                maxWidth: 1100,
-                width: "100%",
-                flex: "0 0 100%",
-                scrollSnapAlign: "start",
-                margin: index === 0 ? "35px auto" : "40px auto",
-                padding: index === 0 ? 20 : 18,
-                background: index === 0 ? "#F8F3E9" : "#EAF1EB",
-                border:
-                  index === 0
-                    ? "2px solid #D4AF37"
-                    : "1.5px solid #C9A34A",
-                borderRadius: index === 0 ? 18 : 20,
-                boxShadow:
-                  index === 0
-                    ? "0 6px 20px rgba(0,0,0,0.10)"
-                    : "0 8px 25px rgba(16,38,74,0.10)",
-              }}
-            >
-              <img
-                src={showcaseImages[index].src}
-                alt={showcaseImages[index].alt}
-                width={1400}
-                height={900}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                decoding="async"
-                style={{
-                  width: "100%",
-                  height: index === 0 ? 350 : 330,
-                  objectFit: "cover",
-                  borderRadius: index === 0 ? 12 : 14,
-                  display: "block",
-                }}
-              />
-
-              <div
-                style={{
-                  textAlign: "center",
-                  padding:
-                    index === 0
-                      ? "25px 12px"
-                      : "25px 15px",
-                }}
-              >
-                <h2
-                  style={{
-                    color: "#10264A",
-                    fontSize: index === 0 ? 30 : 29,
-                    fontWeight: 800,
-                    margin: index === 0 ? "0 0 8px" : "0 0 10px",
-                  }}
-                >
-                  {content.title}
-                </h2>
-
-                <h3
-                  style={{
-                    color: index === 0 ? "#B88625" : "#A77B25",
-                    fontSize: index === 0 ? 21 : 20,
-                    fontStyle: "italic",
-                    margin: index === 0 ? "0 0 15px" : "0 0 15px",
-                  }}
-                >
-                  {content.subtitle}
-                </h3>
-
-                <p
-                  style={{
-                    color: index === 0 ? "#26364B" : "#344456",
-                    fontSize: 16,
-                    fontWeight: index === 0 ? 500 : undefined,
-                    lineHeight: 1.9,
-                    maxWidth: 850,
-                    margin: "0 auto",
-                  }}
-                >
-                  {content.description}
-                </p>
-
-                {index === 0 && (
-                  <Link
-                    href="/"
-                    style={{
-                      display: "inline-block",
-                      marginTop: 22,
-                      padding: "14px 30px",
-                      background: "#C9A34A",
-                      color: "#10264A",
-                      fontSize: 17,
-                      fontWeight: "bold",
-                      borderRadius: 8,
-                      textDecoration: "none",
-                    }}
-                  >
-                    Explore Properties →
-                  </Link>
-                )}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        {/* PREMIUM SALE PROPERTY HEADING */}
-        <div
-          style={{
-            textAlign: "center",
-            margin: "45px auto 20px",
-            padding: "0 15px",
-          }}
-        >
           <p
             style={{
-              color: "#A77B25",
-              letterSpacing: "5px",
+              maxWidth: 800,
+              margin: "12px auto",
+              lineHeight: 1.8,
+              fontSize: 17,
+            }}
+          >
+            Explore residential properties, flats, apartments, villas,
+            commercial spaces and land for sale or rent across Ahmedabad.
+            Find property options in your preferred locality with RMS
+            Real Estate.
+          </p>
+
+          <Link
+            href="#property-search"
+            style={{
+              display: "inline-block",
+              marginTop: 15,
+              padding: "13px 25px",
+              background: "#C9A34A",
+              color: "#10264A",
+              borderRadius: 8,
+              textDecoration: "none",
               fontWeight: 800,
             }}
           >
-            RMS Real Estate
-          </p>
+            Search Properties
+          </Link>
+        </section>
 
-          <h2
-            style={{
-              color: "#10264A",
-              fontFamily: "Georgia, serif",
-              fontSize: "clamp(30px, 5vw, 46px)",
-              fontWeight: 900,
-              textTransform: "uppercase",
-              letterSpacing: "1.5px",
-            }}
-          >
-            Sale Property{" "}
-            <span style={{ color: "#B88625", fontStyle: "italic" }}>
-              Section
-            </span>
-          </h2>
-
-          <div
-            style={{
-              width: 105,
-              height: 4,
-              background: "#C9A34A",
-              margin: "12px auto",
-            }}
-          />
-        </div>
-
-        <SellYourProperty />
-
-        {/* LATEST PROPERTIES SLIDER */}
+        {/* PROPERTY SHOWCASE */}
         <section
           style={{
             maxWidth: 1100,
             margin: "35px auto",
-            padding: 18,
+            padding: "15px",
           }}
         >
-          <div style={{ textAlign: "center", margin: "0 auto 22px" }}>
+          <h2
+            style={{
+              textAlign: "center",
+              color: "#10264A",
+              fontSize: 30,
+            }}
+          >
+            Explore Real Estate Opportunities
+          </h2>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+              gap: 16,
+              marginTop: 22,
+            }}
+          >
+            {heroImages.map((item, index) => (
+              <article
+                key={item.src}
+                style={{
+                  background: "#F8F3E9",
+                  border: "1px solid #C9A34A",
+                  borderRadius: 12,
+                  overflow: "hidden",
+                }}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={600}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    width: "100%",
+                    height: 190,
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
+
+                <div style={{ padding: 15 }}>
+                  <h3 style={{ color: "#10264A", margin: "5px 0" }}>
+                    {[
+                      "Residential Properties",
+                      "Modern Homes",
+                      "Luxury Villas",
+                      "Apartments",
+                      "Commercial Properties",
+                      "Land and Plots",
+                    ][index]}
+                  </h3>
+
+                  <p style={{ lineHeight: 1.6, color: "#344456" }}>
+                    Explore property opportunities with RMS Real Estate
+                    in Ahmedabad.
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* SELL PROPERTY */}
+        <section style={{ margin: "35px auto" }}>
+          <div style={{ textAlign: "center", padding: 15 }}>
             <p
               style={{
                 color: "#A77B25",
-                letterSpacing: "5px",
+                letterSpacing: 4,
                 fontWeight: 800,
-                fontSize: 13,
               }}
             >
-              DISCOVER YOUR NEXT ADDRESS
+              RMS REAL ESTATE
             </p>
 
-            <h2
-              style={{
-                color: "#10264A",
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(30px, 5vw, 46px)",
-                fontWeight: 900,
-                textTransform: "uppercase",
-                letterSpacing: "1.5px",
-                margin: "12px 0 0",
-              }}
-            >
-              Buy Property{" "}
-              <span style={{ color: "#B88625", fontStyle: "italic" }}>
-                Section
-              </span>
+            <h2 style={{ color: "#10264A", fontSize: 32 }}>
+              Sell Your Property
             </h2>
 
-            <div
-              style={{
-                width: 105,
-                height: 4,
-                background: "#C9A34A",
-                margin: "12px auto",
-              }}
-            />
+            <p>List your property with RMS Real Estate.</p>
           </div>
 
-          <p
+          <SellYourProperty />
+        </section>
+
+        {/* LATEST APPROVED PROPERTIES */}
+        <section
+          style={{
+            maxWidth: 1100,
+            margin: "40px auto",
+            padding: 18,
+          }}
+        >
+          <h2
             style={{
               textAlign: "center",
-              color: "#344456",
-              marginBottom: 22,
+              color: "#10264A",
+              fontSize: 30,
             }}
           >
-            Explore our newest approved properties
+            Latest Properties in Ahmedabad
+          </h2>
+
+          <p style={{ textAlign: "center", color: "#445" }}>
+            Recently approved property listings
           </p>
 
           {latestProperties.length > 0 ? (
             <div
               style={{
-                display: "flex",
-                overflowX: "auto",
-                scrollSnapType: "x mandatory",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
                 gap: 18,
-                padding: "8px 4px 18px",
-                WebkitOverflowScrolling: "touch",
+                marginTop: 22,
               }}
             >
               {latestProperties.map((property) => (
                 <article
                   key={property.id}
                   style={{
-                    flex: "0 0 280px",
-                    scrollSnapAlign: "start",
-                    display: "block",
-                    background: "#fff",
-                    border: "1.5px solid #C9A34A",
-                    borderRadius: 14,
+                    border: "1px solid #C9A34A",
+                    borderRadius: 12,
                     padding: 12,
+                    background: "#fff",
                     color: "#10264A",
-                    boxShadow: "0 5px 16px rgba(16,38,74,0.10)",
                   }}
                 >
                   <PropertyImageGallery
@@ -529,64 +440,33 @@ export default function Home() {
                     height={180}
                   />
 
-                  <h3 style={{ margin: "12px 0 8px", fontSize: 18 }}>
+                  <h3>
                     {property.title || property.property_type || "Property"}
                   </h3>
 
-                  <p
-                    style={{
-                      margin: "5px 0",
-                      fontWeight: 700,
-                      color: "#8A641C",
-                    }}
-                  >
-                    Property Code: {property.property_code || "N/A"}
+                  <p>
+                    <strong>Property Code:</strong>{" "}
+                    {property.property_code || "N/A"}
                   </p>
 
-                  <p style={{ margin: "5px 0", fontWeight: 800 }}>
-                    {property.property_type || "Property"}
-                  </p>
+                  <p>{property.property_type || "Property"}</p>
 
-                  <p
-                    style={{
-                      margin: "8px 0",
-                      display: "inline-block",
-                      padding: "6px 14px",
-                      borderRadius: 20,
-                      background:
-                        property.listing_type === "Rent"
-                          ? "#E5F0FF"
-                          : "#EAF5E9",
-                      color:
-                        property.listing_type === "Rent"
-                          ? "#1557A0"
-                          : "#237A36",
-                      fontWeight: 800,
-                      fontSize: 14,
-                    }}
-                  >
+                  <p>
                     {property.listing_type === "Rent"
-                      ? "FOR RENT"
-                      : "FOR SALE"}
+                      ? "For Rent"
+                      : "For Sale"}
                   </p>
 
-                  <p style={{ margin: "5px 0" }}>
-                    📍{" "}
+                  <p>
+                    Location:{" "}
                     {property.locality ||
                       property.address ||
-                      "Location not provided"}
+                      "Not provided"}
                   </p>
 
-                  <p
-                    style={{
-                      margin: "8px 0 12px",
-                      fontWeight: 800,
-                      fontSize: 19,
-                    }}
-                  >
-                    {property.listing_type === "Rent" ? "Rent: " : "Price: "}
+                  <h3>
                     ₹{Number(property.price || 0).toLocaleString("en-IN")}
-                  </p>
+                  </h3>
 
                   <Link
                     href={`/property/${property.id}`}
@@ -594,7 +474,6 @@ export default function Home() {
                       display: "block",
                       textAlign: "center",
                       padding: 10,
-                      marginBottom: 10,
                       border: "1px solid #C9A34A",
                       borderRadius: 8,
                       color: "#10264A",
@@ -602,7 +481,7 @@ export default function Home() {
                       fontWeight: 700,
                     }}
                   >
-                    View Details
+                    View Property Details
                   </Link>
 
                   {property.status !== "sold" && (
@@ -612,25 +491,19 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <p
-              style={{
-                textAlign: "center",
-                color: "#667",
-                padding: 20,
-              }}
-            >
-              No new approved properties in the last 30 days.
+            <p style={{ textAlign: "center", padding: 20 }}>
+              No new approved properties are available at the moment.
             </p>
           )}
         </section>
 
         {/* PROPERTY SEARCH */}
         <section
-          className="container"
+          id="property-search"
           style={{
             maxWidth: 900,
-            margin: "25px auto",
-            padding: 20,
+            margin: "35px auto",
+            padding: 18,
           }}
         >
           <div
@@ -642,19 +515,13 @@ export default function Home() {
               boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
             }}
           >
-            <h2 style={{ textAlign: "center", marginTop: 0 }}>
-              Search Properties
+            <h2 style={{ textAlign: "center", color: "#10264A" }}>
+              Search Properties in Ahmedabad
             </h2>
 
             <form onSubmit={searchProperties}>
-              <label
-                style={{
-                  display: "block",
-                  fontWeight: "bold",
-                  marginBottom: 7,
-                }}
-              >
-                Select Buy or Rent
+              <label style={{ display: "block", fontWeight: 700 }}>
+                Buy or Rent
               </label>
 
               <select
@@ -663,7 +530,7 @@ export default function Home() {
                 style={{
                   width: "100%",
                   padding: 13,
-                  marginBottom: 16,
+                  margin: "8px 0 16px",
                   border: "1px solid #ccc",
                   borderRadius: 8,
                   boxSizing: "border-box",
@@ -674,13 +541,7 @@ export default function Home() {
                 <option value="Rent">Rent / For Rent</option>
               </select>
 
-              <label
-                style={{
-                  display: "block",
-                  fontWeight: "bold",
-                  marginBottom: 7,
-                }}
-              >
+              <label style={{ display: "block", fontWeight: 700 }}>
                 Property Type
               </label>
 
@@ -690,14 +551,13 @@ export default function Home() {
                 style={{
                   width: "100%",
                   padding: 13,
-                  marginBottom: 16,
+                  margin: "8px 0 16px",
                   border: "1px solid #ccc",
                   borderRadius: 8,
                   boxSizing: "border-box",
                 }}
               >
                 <option value="">All Property Types</option>
-
                 {categories.map((category) => (
                   <option key={category.slug} value={category.name}>
                     {category.name}
@@ -713,16 +573,9 @@ export default function Home() {
                 }}
               >
                 <div>
-                  <label
-                    style={{
-                      display: "block",
-                      fontWeight: "bold",
-                      marginBottom: 7,
-                    }}
-                  >
+                  <label style={{ fontWeight: 700 }}>
                     Minimum Price (₹)
                   </label>
-
                   <input
                     type="number"
                     min="0"
@@ -731,7 +584,8 @@ export default function Home() {
                     placeholder="Minimum price"
                     style={{
                       width: "100%",
-                      padding: 13,
+                      padding: 12,
+                      marginTop: 8,
                       border: "1px solid #ccc",
                       borderRadius: 8,
                       boxSizing: "border-box",
@@ -740,16 +594,9 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label
-                    style={{
-                      display: "block",
-                      fontWeight: "bold",
-                      marginBottom: 7,
-                    }}
-                  >
+                  <label style={{ fontWeight: 700 }}>
                     Maximum Price (₹)
                   </label>
-
                   <input
                     type="number"
                     min="0"
@@ -758,7 +605,8 @@ export default function Home() {
                     placeholder="Maximum price"
                     style={{
                       width: "100%",
-                      padding: 13,
+                      padding: 12,
+                      marginTop: 8,
                       border: "1px solid #ccc",
                       borderRadius: 8,
                       boxSizing: "border-box",
@@ -770,21 +618,22 @@ export default function Home() {
               <label
                 style={{
                   display: "block",
-                  fontWeight: "bold",
-                  margin: "16px 0 7px",
+                  fontWeight: 700,
+                  marginTop: 16,
                 }}
               >
-                Area / Location / Property ID
+                Area, Location or Property ID
               </label>
 
               <input
                 type="text"
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
-                placeholder="Enter Area, Location or Property ID"
+                placeholder="Example: Bopal, Satellite or Property ID"
                 style={{
                   width: "100%",
                   padding: 13,
+                  marginTop: 8,
                   border: "1px solid #ccc",
                   borderRadius: 8,
                   boxSizing: "border-box",
@@ -799,11 +648,11 @@ export default function Home() {
                   padding: 14,
                   marginTop: 20,
                   background: "#C9A34A",
-                  color: "#091A33",
+                  color: "#10264A",
                   border: 0,
                   borderRadius: 8,
                   fontSize: 17,
-                  fontWeight: "bold",
+                  fontWeight: 800,
                   cursor: "pointer",
                 }}
               >
@@ -812,12 +661,7 @@ export default function Home() {
             </form>
 
             {message && (
-              <p
-                style={{
-                  marginTop: 16,
-                  textAlign: "center",
-                }}
-              >
+              <p style={{ textAlign: "center", marginTop: 15 }}>
                 {message}
               </p>
             )}
@@ -829,31 +673,35 @@ export default function Home() {
               <h2>Search Results ({results.length})</h2>
 
               <div
-                className="property-grid"
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                  gap: 20,
+                  gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                  gap: 18,
                 }}
               >
                 {results.map((property) => (
                   <article
-                    className="property-card"
                     key={property.id}
-                    style={{ minWidth: 0 }}
+                    style={{
+                      border: "1px solid #ddd",
+                      borderRadius: 10,
+                      padding: 12,
+                    }}
                   >
                     <PropertyImageGallery
                       images={property.images}
                       title={property.title}
-                      height={210}
+                      height={190}
                     />
 
-                    <h3>{property.title}</h3>
+                    <h3>{property.title || "Property"}</h3>
+
                     <p>
-                      <strong>Property ID:</strong> {property.property_code}
+                      Property ID: {property.property_code || property.id}
                     </p>
+
                     <p>{property.property_type}</p>
-                    <p>📍 {property.locality}</p>
+                    <p>Location: {property.locality || property.address}</p>
 
                     <p>
                       {property.listing_type === "Rent"
@@ -862,12 +710,11 @@ export default function Home() {
                     </p>
 
                     <h3>
-                      ₹
-                      {Number(property.price || 0).toLocaleString("en-IN")}
+                      ₹{Number(property.price || 0).toLocaleString("en-IN")}
                     </h3>
 
                     <Link href={`/property/${property.id}`}>
-                      View Full Details →
+                      View Full Details
                     </Link>
                   </article>
                 ))}
@@ -877,101 +724,173 @@ export default function Home() {
         </section>
 
         {/* PROPERTY CATEGORIES */}
-        <section className="container">
+        <section
+          style={{
+            maxWidth: 1100,
+            margin: "45px auto",
+            padding: 18,
+          }}
+        >
           <h2
             style={{
               textAlign: "center",
-              marginBottom: 10,
+              color: "#10264A",
+              fontSize: 30,
             }}
           >
             Explore Property Categories
           </h2>
 
-          <p
-            style={{
-              textAlign: "center",
-              marginBottom: 25,
-            }}
-          >
-            Select a category to explore available properties.
+          <p style={{ textAlign: "center", color: "#445" }}>
+            Browse different types of properties available in Ahmedabad.
           </p>
 
           <div
-            className="property-grid"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 20,
+              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+              gap: 18,
+              marginTop: 22,
             }}
           >
             {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/category/${category.slug}`}
-                className="property-card"
                 style={{
                   display: "block",
                   textAlign: "center",
-                  padding: 30,
-                  minHeight: 190,
-                  minWidth: 0,
+                  padding: 20,
                   border: "2px solid #D4AF37",
                   borderRadius: 12,
-                  background:
-                    category.slug === "residential"
-                      ? "#E8F0E8"
-                      : category.slug === "commercial"
-                        ? "#E8EFF8"
-                        : category.slug === "land"
-                          ? "#EAF3E5"
-                          : category.slug === "apartment"
-                            ? "#F8F0DF"
-                            : "#F0EAF8",
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                  background: "#F8F3E9",
+                  color: "#10264A",
+                  textDecoration: "none",
                 }}
               >
                 <img
                   src={category.logo}
-                  alt={category.name}
+                  alt={`${category.name} properties in Ahmedabad`}
                   width={230}
                   height={150}
                   loading="lazy"
-                  decoding="async"
                   style={{
                     display: "block",
                     width: "100%",
                     maxWidth: 230,
-                    height: 150,
+                    height: 140,
                     objectFit: "contain",
                     margin: "0 auto 12px",
                   }}
                 />
 
-                <p
-                  style={{
-                    color: "#24344D",
-                    fontSize: 15,
-                    fontWeight: 600,
-                    lineHeight: 1.5,
-                    margin: "10px 0",
-                  }}
-                >
-                  {category.description}
-                </p>
-
-                <span
-                  style={{
-                    display: "inline-block",
-                    marginTop: 15,
-                    color: "#8A641C",
-                    fontWeight: "bold",
-                  }}
-                >
-                  View Properties →
-                </span>
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
+                <strong>View Properties →</strong>
               </Link>
             ))}
           </div>
+        </section>
+
+        {/* AHMEDABAD AREA LINKS */}
+        <section
+          aria-labelledby="ahmedabad-areas-heading"
+          style={{
+            maxWidth: 1100,
+            margin: "40px auto",
+            padding: "25px 18px",
+            background: "#F8F3E9",
+            borderRadius: 14,
+          }}
+        >
+          <h2
+            id="ahmedabad-areas-heading"
+            style={{
+              textAlign: "center",
+              color: "#10264A",
+              fontSize: 28,
+            }}
+          >
+            Explore Properties by Area in Ahmedabad
+          </h2>
+
+          <p
+            style={{
+              maxWidth: 850,
+              margin: "12px auto 22px",
+              textAlign: "center",
+              lineHeight: 1.8,
+              color: "#344456",
+            }}
+          >
+            Explore residential and commercial property information
+            across Ahmedabad. Choose your preferred locality to see
+            area details and available property listings. Contact
+            RMS Real Estate for property buying and rental enquiries.
+          </p>
+
+          <nav
+            aria-label="Ahmedabad property locations"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: 10,
+            }}
+          >
+            {areas.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/areas/${item.slug}`}
+                style={{
+                  display: "inline-block",
+                  padding: "9px 13px",
+                  border: "1px solid #C9A34A",
+                  borderRadius: 20,
+                  color: "#10264A",
+                  background: "#fff",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                Property in {item.name}
+              </Link>
+            ))}
+          </nav>
+        </section>
+
+        {/* CONTACT SECTION */}
+        <section
+          style={{
+            textAlign: "center",
+            padding: "35px 18px",
+            background: "#EAF1EB",
+            marginTop: 35,
+          }}
+        >
+          <h2 style={{ color: "#10264A" }}>
+            Looking for Property in Ahmedabad?
+          </h2>
+
+          <p>
+            Contact RMS Real Estate for property information and enquiries.
+          </p>
+
+          <Link
+            href="/contact"
+            style={{
+              display: "inline-block",
+              marginTop: 12,
+              padding: "12px 25px",
+              background: "#C9A34A",
+              color: "#10264A",
+              borderRadius: 8,
+              fontWeight: 800,
+              textDecoration: "none",
+            }}
+          >
+            Contact RMS Real Estate
+          </Link>
         </section>
       </main>
 
