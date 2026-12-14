@@ -221,14 +221,43 @@ export default async function AreaPage({
     notFound();
   }
 
-  const { data: properties, error } = await supabase
+  const allProperties: any[] = [];
+let offset = 0;
+const pageSize = 1000;
+let error: any = null;
+
+while (true) {
+  const result = await supabase
     .from("properties")
     .select(
-      "id, title, property_code, locality, property_type, price, listing_type, status"
+      "id, title, property_code, locality, property_type, price, listing_type, status, created_at"
     )
     .eq("status", "approved")
-    .ilike("locality", `%${location.name}%`)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .range(offset, offset + pageSize - 1);
+
+  if (result.error) {
+    error = result.error;
+    break;
+  }
+
+  const batch = result.data || [];
+  allProperties.push(...batch);
+
+  if (batch.length < pageSize) break;
+
+  offset += pageSize;
+}
+
+const normalizeArea = (value: string) =>
+  value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+const properties = allProperties.filter((property) => {
+  const propertyArea = normalizeArea(property.locality || "");
+  const pageArea = normalizeArea(location.name);
+
+  return propertyArea === pageArea;
+});
 
   const structuredData = {
     "@context": "https://schema.org",
