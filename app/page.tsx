@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 
@@ -115,6 +115,16 @@ export default function Home() {
   const [searched, setSearched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+
+  // Latest properties slider
+  const latestSliderRef = useRef<HTMLDivElement>(null);
+
+  function scrollLatest(direction: number) {
+    latestSliderRef.current?.scrollBy({
+      left: direction * 320,
+      behavior: "smooth",
+    });
+  }
 
   useEffect(() => {
     async function loadLatestProperties() {
@@ -392,7 +402,7 @@ export default function Home() {
           <SellYourProperty />
         </section>
 
-        {/* LATEST APPROVED PROPERTIES */}
+        {/* LATEST APPROVED PROPERTIES SLIDER */}
         <section
           style={{
             maxWidth: 1100,
@@ -415,81 +425,136 @@ export default function Home() {
           </p>
 
           {latestProperties.length > 0 ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-                gap: 18,
-                marginTop: 22,
-              }}
-            >
-              {latestProperties.map((property) => (
-                <article
-                  key={property.id}
+            <>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "flex-end",
+                  gap: 10,
+                  margin: "18px 0",
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => scrollLatest(-1)}
+                  aria-label="Previous properties"
                   style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
                     border: "1px solid #C9A34A",
-                    borderRadius: 12,
-                    padding: 12,
-                    background: "#fff",
-                    color: "#10264A",
+                    background: "#10264A",
+                    color: "#fff",
+                    fontSize: 24,
+                    cursor: "pointer",
                   }}
                 >
-                  <PropertyImageGallery
-                    images={property.images}
-                    title={property.title}
-                    height={180}
-                  />
+                  ‹
+                </button>
 
-                  <h3>
-                    {property.title || property.property_type || "Property"}
-                  </h3>
+                <button
+                  type="button"
+                  onClick={() => scrollLatest(1)}
+                  aria-label="Next properties"
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
+                    border: "1px solid #C9A34A",
+                    background: "#10264A",
+                    color: "#fff",
+                    fontSize: 24,
+                    cursor: "pointer",
+                  }}
+                >
+                  ›
+                </button>
+              </div>
 
-                  <p>
-                    <strong>Property Code:</strong>{" "}
-                    {property.property_code || "N/A"}
-                  </p>
-
-                  <p>{property.property_type || "Property"}</p>
-
-                  <p>
-                    {property.listing_type === "Rent"
-                      ? "For Rent"
-                      : "For Sale"}
-                  </p>
-
-                  <p>
-                    Location:{" "}
-                    {property.locality ||
-                      property.address ||
-                      "Not provided"}
-                  </p>
-
-                  <h3>
-                    ₹{Number(property.price || 0).toLocaleString("en-IN")}
-                  </h3>
-
-                  <Link
-                    href={`/property/${property.id}`}
+              <div
+                ref={latestSliderRef}
+                style={{
+                  display: "flex",
+                  gap: 18,
+                  overflowX: "auto",
+                  scrollSnapType: "x mandatory",
+                  scrollBehavior: "smooth",
+                  paddingBottom: 15,
+                  WebkitOverflowScrolling: "touch",
+                }}
+              >
+                {latestProperties.map((property) => (
+                  <article
+                    key={property.id}
                     style={{
-                      display: "block",
-                      textAlign: "center",
-                      padding: 10,
+                      flex: "0 0 280px",
+                      maxWidth: "85vw",
                       border: "1px solid #C9A34A",
-                      borderRadius: 8,
+                      borderRadius: 12,
+                      padding: 12,
+                      background: "#fff",
                       color: "#10264A",
-                      textDecoration: "none",
-                      fontWeight: 700,
+                      scrollSnapAlign: "start",
+                      boxSizing: "border-box",
                     }}
                   >
-                    View Property Details
-                  </Link>
+                    <PropertyImageGallery
+                      images={property.images}
+                      title={property.title}
+                      height={180}
+                    />
 
-                  {property.status !== "sold" && (
-                    <PropertyEnquiry propertyId={String(property.id)} />
-                  )}
-                </article>
-              ))}
-            </div>
+                    <h3>
+                      {property.title || property.property_type || "Property"}
+                    </h3>
+
+                    <p>
+                      <strong>Property Code:</strong>{" "}
+                      {property.property_code || "N/A"}
+                    </p>
+
+                    <p>{property.property_type || "Property"}</p>
+
+                    <p>
+                      {property.listing_type === "Rent"
+                        ? "For Rent"
+                        : "For Sale"}
+                    </p>
+
+                    <p>
+                      Location:{" "}
+                      {property.locality ||
+                        property.address ||
+                        "Not provided"}
+                    </p>
+
+                    <h3>
+                      ₹{Number(property.price || 0).toLocaleString("en-IN")}
+                    </h3>
+
+                    <Link
+                      href={`/property/${property.id}`}
+                      style={{
+                        display: "block",
+                        textAlign: "center",
+                        padding: 10,
+                        border: "1px solid #C9A34A",
+                        borderRadius: 8,
+                        color: "#10264A",
+                        textDecoration: "none",
+                        fontWeight: 700,
+                      }}
+                    >
+                      View Property Details
+                    </Link>
+
+                    {property.status !== "sold" && (
+                      <PropertyEnquiry propertyId={String(property.id)} />
+                    )}
+                  </article>
+                ))}
+              </div>
+            </>
           ) : (
             <p style={{ textAlign: "center", padding: 20 }}>
               No new approved properties are available at the moment.
