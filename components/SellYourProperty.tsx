@@ -330,7 +330,14 @@ setMessage(errorMessage || "Submission failed. Please try again.");
               <option value="Buy">Sale / For Sale</option>
               <option value="Rent">Rent / For Rent</option>
             </select>
-
+<label>Location / Area (Example: Bopal, Shilaj, Satellite)</label>
+<input
+  required
+  value={location}
+  onChange={e => setLocation(e.target.value)}
+  placeholder="Enter area / locality"
+  style={inputStyle}
+/>
             <label>Full Address</label>
             <textarea
               required
