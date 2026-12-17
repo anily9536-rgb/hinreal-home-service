@@ -68,7 +68,7 @@ export default function SaleByCustomer() {
         .insert({
           user_id: auth.user.id,
           title: item.title,
-          locality: item.address,
+          locality: item.locality,
           address: item.address,
           listing_type: item.listing_type,
           property_type: item.property_type,
