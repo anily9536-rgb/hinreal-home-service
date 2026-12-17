@@ -151,6 +151,7 @@ export default function SellYourProperty() {
           property_type: type,
           listing_type: listing,
           address: address.trim(),
+          locality: location.trim(),
           price: Number(price),
           customer_name: name.trim(),
           mobile_number: mobile,
