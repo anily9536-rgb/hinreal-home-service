@@ -193,6 +193,7 @@ export default function SaleByCustomer() {
 
             <p><b>Property Type:</b> {item.property_type}</p>
             <p><b>Listing:</b> {item.listing_type === "Rent" ? "FOR RENT" : "FOR SALE"}</p>
+           <p><b>Location / Area:</b> {item.locality}</p>
             <p><b>Address:</b> {item.address}</p>
             <p><b>Price:</b> ₹{Number(item.price).toLocaleString("en-IN")}</p>
             <p><b>Customer:</b> {item.customer_name}</p>
