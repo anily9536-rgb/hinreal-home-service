@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-
+const COMPANY_PHONE = "8107788899";
 export default function SaleByCustomer() {
   const router = useRouter();
   const [items, setItems] = useState<any[]>([]);
