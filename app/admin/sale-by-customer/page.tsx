@@ -73,7 +73,7 @@ export default function SaleByCustomer() {
           listing_type: item.listing_type,
           property_type: item.property_type,
           price: Number(item.price),
-          phone: item.mobile_number,
+          phone: COMPANY_PHONE,
           images: item.images,
           description: "Customer submitted property",
           status: "approved",
