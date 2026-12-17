@@ -23,6 +23,7 @@ export default function SellYourProperty() {
   const [type, setType] = useState("Residential");
   const [listing, setListing] = useState("Buy");
   const [address, setAddress] = useState("");
+  const [location, setLocation] = useState("");
   const [price, setPrice] = useState("");
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
