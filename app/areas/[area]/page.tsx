@@ -38,36 +38,122 @@ const areas: Record<string, { name: string; description: string; nearby: string[
   sola: { name: "Sola", description: "Sola Ahmedabad ka residential area hai. Yahan property buying aur renting ke options dekhein.", nearby: ["Science City", "Gota", "Thaltej"] },
 };
 
+
 const areaGuides: Record<string, { overview: string; checks: string[] }> = {
-  chandkheda: { overview: "Chandkheda mein ghar ya flat dekhte waqt family needs, daily travel aur budget compare karein.", checks: ["Carpet area aur parking check karein.", "Ownership papers aur maintenance verify karein."] },
-  motera: { overview: "Motera mein residential ya commercial use aur roz ke travel route ko dhyan mein rakhein.", checks: ["Building approvals verify karein.", "Water supply aur approach road check karein."] },
-  sabarmati: { overview: "Sabarmati mein purani aur nayi construction ki condition aur repair history samjhein.", checks: ["Building age inspect karein.", "Property tax aur dues poochhein."] },
-  ranip: { overview: "Ranip mein family size, room layout aur daily needs tak pahunch ko priority dein.", checks: ["Ventilation dekhein.", "Water aur drainage check karein."] },
-  naranpura: { overview: "Naranpura mein location, building maintenance aur ownership cost compare karein.", checks: ["Society charges poochhein.", "Title documents verify karein."] },
-  vadaj: { overview: "Vadaj mein ghar ki actual condition aur aas-paas ke access ko visit karke jaanchein.", checks: ["Waterlogging poochhein.", "Parking inspect karein."] },
-  navrangpura: { overview: "Navrangpura mein property ka residential ya commercial purpose clear karein.", checks: ["Permitted use verify karein.", "Parking aur access check karein."] },
-  usmanpura: { overview: "Usmanpura mein ghar, office ya investment ke purpose ke hisaab se usable area compare karein.", checks: ["Usable area naapien.", "Payment aur possession terms padhein."] },
-  paldi: { overview: "Paldi mein family requirements, building condition aur monthly maintenance compare karein.", checks: ["Common areas inspect karein.", "Water supply poochhein."] },
-  vasna: { overview: "Vasna mein budget, exact location, construction quality aur commute compare karein.", checks: ["Physical inspection karein.", "Registry aur title verify karein."] },
-  juhapura: { overview: "Juhapura mein legal documents, road access aur ghar ki condition ko priority dein.", checks: ["Title ki legal jaanch karayein.", "Utilities check karein."] },
-  satellite: { overview: "Satellite mein property purpose, budget aur maintenance cost ka comparison karein.", checks: ["Permitted use verify karein.", "Parking aur security poochhein."] },
-  "prahlad-nagar": { overview: "Prahlad Nagar mein home ya workplace needs ke hisaab se location aur facilities compare karein.", checks: ["Access aur parking check karein.", "Maintenance rules samjhein."] },
-  makarba: { overview: "Makarba mein construction quality, possession status aur maintenance par dhyan dein.", checks: ["RERA status check karein.", "Possession terms verify karein."] },
-  vastrapur: { overview: "Vastrapur mein family lifestyle, room layout aur travel requirements compare karein.", checks: ["Facilities ki availability dekhein.", "Carpet area compare karein."] },
-  bodakdev: { overview: "Bodakdev mein residential ya commercial requirement ke mutabik location aur building specs jaanchein.", checks: ["Approvals verify karein.", "Parking aur lift inspect karein."] },
-  thaltej: { overview: "Thaltej mein commute route, property type aur ownership budget pehle tay karein.", checks: ["Approach road check karein.", "Ownership papers dekhein."] },
-  shilaj: { overview: "Shilaj mein ghar ya plot ke construction status, boundaries aur basic services verify karein.", checks: ["Plot measurement verify karein.", "Utilities confirm karein."] },
-  "sg-highway": { overview: "SG Highway par residential ya commercial use, entry-exit aur traffic conditions evaluate karein.", checks: ["Approved use check karein.", "Parking arrangements dekhein."] },
-  bopal: { overview: "Bopal mein flat ya house ke family requirements, maintenance aur commute ko priority dein.", checks: ["Society charges poochhein.", "Daily route check karein."] },
-  "south-bopal": { overview: "South Bopal mein flat size, society facilities aur monthly expenses compare karein.", checks: ["Carpet area verify karein.", "Maintenance charges poochhein."] },
-  shela: { overview: "Shela mein possession status, construction quality aur daily travel arrangements samjhein.", checks: ["Ready status confirm karein.", "Utility connections check karein."] },
-  ghuma: { overview: "Ghuma mein house ya plot ki exact location, boundaries aur basic services verify karein.", checks: ["Plot records check karein.", "Water aur electricity confirm karein."] },
-  gota: { overview: "Gota mein flat ya residential property ki building quality, location aur budget compare karein.", checks: ["Completion approvals dekhein.", "Parking aur water supply check karein."] },
-  jagatpur: { overview: "Jagatpur mein construction details, possession terms aur daily connectivity compare karein.", checks: ["Completion details lein.", "Payment schedule padhein."] },
-  chandlodia: { overview: "Chandlodia mein locality ki exact position, building condition aur daily needs compare karein.", checks: ["Physical inspection karein.", "Title aur dues verify karein."] },
-  "science-city": { overview: "Science City mein residential ya commercial purpose, budget aur commute requirements dhyan mein rakhein.", checks: ["Permitted use verify karein.", "Maintenance cost poochhein."] },
-  sola: { overview: "Sola mein ghar ki zaroorat, exact location aur ownership expenses compare karein.", checks: ["Ownership history verify karein.", "Road aur utility access check karein."] },
+  chandkheda: {
+    overview: "Chandkheda mein property select karte waqt ghar ke size ke saath family ki daily routine, travel distance aur total ownership cost ka comparison karein. Flat, house ya plot mein se apni zaroorat ke mutabik option chunein.",
+    checks: ["Carpet area aur built-up area ka difference samjhein.", "Parking aur society maintenance charges poochhein.", "Ownership documents aur property tax verify karein.", "Visit ke samay water supply aur ventilation check karein."]
+  },
+  motera: {
+    overview: "Motera mein residential ya commercial property dekhte waqt pehle apna purpose clear karein. Property ki exact location, road access, building condition aur roz ke travel par hone wale kharch ko compare karein.",
+    checks: ["Building approval aur permitted use verify karein.", "Approach road aur parking ki condition dekhein.", "Water supply aur drainage ki jankari lein.", "Payment schedule aur possession terms padhein."]
+  },
+  sabarmati: {
+    overview: "Sabarmati mein property dekhte waqt construction ki age ke saath uski present condition samajhna zaroori hai. Purani building, renovated home aur naye construction ko repair cost aur maintenance ke hisaab se compare karein.",
+    checks: ["Building ki age aur repair history poochhein.", "Property tax aur pending dues check karein.", "Seepage, cracks aur electrical condition inspect karein.", "Ownership chain aur registry documents verify karein."]
+  },
+  ranip: {
+    overview: "Ranip mein ghar chunte waqt family size, room arrangement aur daily requirements ko dhyan mein rakhein. Sirf total price nahi, balki usable space aur monthly expenses ka bhi comparison karein.",
+    checks: ["Bedrooms aur usable carpet area compare karein.", "Natural light aur ventilation dekhein.", "Water supply aur drainage check karein.", "Parking aur society rules samjhein."]
+  },
+  naranpura: {
+    overview: "Naranpura mein property ka decision lene se pehle location, building maintenance aur ownership expenses ko ek saath compare karein. Resale ya rental purpose ho to property ki condition aur documents par bhi dhyan dein.",
+    checks: ["Society maintenance aur other charges poochhein.", "Title documents aur ownership history verify karein.", "Building ke common areas inspect karein.", "Property tax aur utility dues check karein."]
+  },
+  vadaj: {
+    overview: "Vadaj mein property visit karte waqt exact location aur building ki actual condition ko priority dein. Ghar ke andar ki condition ke saath aas-paas ke road access aur basic facilities ki availability bhi samjhein.",
+    checks: ["Rainy season mein waterlogging ki history poochhein.", "Parking aur entry-exit inspect karein.", "Water pressure aur drainage check karein.", "Registry aur ownership papers verify karein."]
+  },
+  navrangpura: {
+    overview: "Navrangpura mein property kharidne ya rent par lene se pehle residential ya commercial use ki requirement clear karein. Property ka permitted use, usable area aur access aapke purpose ke anukul hona chahiye.",
+    checks: ["Property ka legally permitted use verify karein.", "Parking aur visitor access check karein.", "Building approvals aur title documents dekhein.", "Maintenance aur additional charges samjhein."]
+  },
+  usmanpura: {
+    overview: "Usmanpura mein home, office ya investment ke purpose ke hisaab se property compare karein. Total area ke saath usable space, building facilities aur future maintenance expenses ko bhi samjhein.",
+    checks: ["Actual usable area naap kar compare karein.", "Payment aur possession terms dhyan se padhein.", "Ownership documents verify karein.", "Building maintenance aur parking poochhein."]
+  },
+  paldi: {
+    overview: "Paldi mein property select karte waqt family requirements, building condition aur monthly maintenance ko compare karein. Visit ke dauran ghar ke rooms, common areas aur basic utility arrangements ko check karein.",
+    checks: ["Common areas aur building condition inspect karein.", "Water supply aur drainage ki jankari lein.", "Society charges aur rules poochhein.", "Title aur property tax records verify karein."]
+  },
+  vasna: {
+    overview: "Vasna mein property dekhte waqt budget, exact location, construction quality aur daily commute ko saath mein evaluate karein. Property ke initial price ke alawa repair aur maintenance cost bhi calculate karein.",
+    checks: ["Property ka physical inspection karein.", "Registry aur title documents verify karein.", "Electrical aur plumbing condition check karein.", "Parking aur road access dekhein."]
+  },
+  juhapura: {
+    overview: "Juhapura mein property purchase ya rent se pehle legal paperwork, exact address aur building ki condition ko dhyan se samjhein. Property visit ke samay utilities aur access ki actual availability verify karein.",
+    checks: ["Title documents ki legal jaanch karayein.", "Electricity aur water connections confirm karein.", "Building condition aur ventilation inspect karein.", "Property tax aur pending dues check karein."]
+  },
+  satellite: {
+    overview: "Satellite mein property ka purpose, budget aur monthly maintenance cost pehle tay karein. Residential aur commercial options ko unke permitted use, location aur usable area ke hisaab se compare karein.",
+    checks: ["Permitted property use verify karein.", "Parking aur building security check karein.", "Maintenance aur society rules samjhein.", "Ownership papers aur payment terms padhein."]
+  },
+  "prahlad-nagar": {
+    overview: "Prahlad Nagar mein home ya workplace ke liye property dekhte waqt location, building facilities aur daily travel requirements compare karein. Commercial property mein permitted use aur access par khaas dhyan dein.",
+    checks: ["Entry-exit aur parking arrangements dekhein.", "Building maintenance rules samjhein.", "Property approvals aur title verify karein.", "Monthly expenses aur additional charges poochhein."]
+  },
+  makarba: {
+    overview: "Makarba mein property select karte waqt construction quality, possession status aur maintenance arrangements ko samjhein. Under-construction aur ready property ko alag-alag risks aur payment conditions ke hisaab se compare karein.",
+    checks: ["Applicable RERA registration verify karein.", "Possession date aur agreement terms padhein.", "Construction quality aur common facilities inspect karein.", "Utility connections aur pending dues check karein."]
+  },
+  vastrapur: {
+    overview: "Vastrapur mein property dekhte waqt family lifestyle, room layout aur daily travel requirements ko priority dein. Flat ke size ke saath society facilities aur monthly ownership expenses ka bhi comparison karein.",
+    checks: ["Carpet area aur room layout compare karein.", "Facilities ki actual availability check karein.", "Parking aur maintenance charges poochhein.", "Building documents aur ownership verify karein."]
+  },
+  bodakdev: {
+    overview: "Bodakdev mein residential ya commercial requirement ke mutabik property ki location aur building specifications compare karein. Purchase se pehle permitted use, construction details aur total expenses samajhna zaroori hai.",
+    checks: ["Building approvals aur permitted use verify karein.", "Parking, lift aur common areas inspect karein.", "Title documents aur property tax check karein.", "Maintenance charges aur society rules samjhein."]
+  },
+  thaltej: {
+    overview: "Thaltej mein property choose karne se pehle commute route, property type aur total ownership budget tay karein. Visit ke dauran actual road access, building quality aur available facilities ko check karein.",
+    checks: ["Approach road aur entry-exit inspect karein.", "Ownership papers aur registry verify karein.", "Water, electricity aur drainage check karein.", "Carpet area aur maintenance cost compare karein."]
+  },
+  shilaj: {
+    overview: "Shilaj mein house ya plot dekhte waqt construction status, land boundaries aur basic services ki availability confirm karein. Plot purchase mein measurement aur land records ko khas taur par verify karna chahiye.",
+    checks: ["Plot measurement aur boundaries verify karein.", "Applicable land records aur title check karein.", "Water aur electricity availability confirm karein.", "Construction permission aur road access poochhein."]
+  },
+  "sg-highway": {
+    overview: "SG Highway area mein residential ya commercial property dekhte waqt permitted use, entry-exit aur traffic conditions evaluate karein. Property ka actual access aur parking arrangement aapke intended use ke liye suitable hona chahiye.",
+    checks: ["Approved property use verify karein.", "Parking aur entry-exit arrangements dekhein.", "Building approvals aur ownership papers check karein.", "Maintenance aur additional expenses samjhein."]
+  },
+  bopal: {
+    overview: "Bopal mein flat ya house select karte waqt family requirements, society maintenance aur daily commute ko priority dein. Property ke total price ke saath usable space aur monthly expenses ka comparison karein.",
+    checks: ["Society charges aur rules poochhein.", "Daily travel route aur road access check karein.", "Carpet area aur room layout compare karein.", "Ownership documents aur utility dues verify karein."]
+  },
+  "south-bopal": {
+    overview: "South Bopal mein flat dekhte waqt property size, society facilities aur monthly expenses ko compare karein. Amenities ki list par hi bharosa na karein; visit ke samay unki actual condition aur availability check karein.",
+    checks: ["Carpet area aur built-up area verify karein.", "Maintenance charges aur other expenses poochhein.", "Parking aur common facilities inspect karein.", "Possession status aur ownership papers check karein."]
+  },
+  shela: {
+    overview: "Shela mein property choose karte waqt possession status, construction quality aur daily travel arrangements ko samjhein. Ready aur under-construction property ke payment terms aur completion details alag se verify karein.",
+    checks: ["Ready possession ya expected date confirm karein.", "Water, electricity aur utility connections check karein.", "Applicable RERA details verify karein.", "Agreement aur payment schedule dhyan se padhein."]
+  },
+  ghuma: {
+    overview: "Ghuma mein house ya plot ki exact location, boundaries aur basic services ko verify karein. Plot ke liye land records aur measurement, jabki constructed property ke liye building condition aur approvals check karein.",
+    checks: ["Plot records aur boundaries verify karein.", "Water aur electricity availability confirm karein.", "Road access aur drainage inspect karein.", "Ownership history aur applicable permissions check karein."]
+  },
+  gota: {
+    overview: "Gota mein flat ya residential property dekhte waqt building quality, exact location aur total budget compare karein. Property ki condition, possession status aur society ke monthly expenses ko purchase decision mein shamil karein.",
+    checks: ["Applicable completion approvals dekhein.", "Parking aur water supply check karein.", "Carpet area aur maintenance charges compare karein.", "Title documents aur pending dues verify karein."]
+  },
+  jagatpur: {
+    overview: "Jagatpur mein property select karte waqt construction details, possession terms aur daily connectivity compare karein. Agreement mein diye gaye payment schedule aur property specifications ko actual site condition se match karein.",
+    checks: ["Completion aur possession details lein.", "Payment schedule aur agreement padhein.", "Building quality aur utilities inspect karein.", "Ownership documents aur approvals verify karein."]
+  },
+  chandlodia: {
+    overview: "Chandlodia mein property dekhte waqt locality ki exact position, building condition aur daily needs ko compare karein. Ghar ya flat ki actual usability aur maintenance cost ko visit ke dauran samjhein.",
+    checks: ["Property ka physical inspection karein.", "Title documents aur pending dues verify karein.", "Water supply aur drainage check karein.", "Parking aur road access inspect karein."]
+  },
+  "science-city": {
+    overview: "Science City mein residential ya commercial property choose karte waqt intended use, budget aur commute requirements ko dhyan mein rakhein. Property ke permitted use, building facilities aur ownership cost ka comparison karein.",
+    checks: ["Permitted use aur approvals verify karein.", "Maintenance cost aur society rules poochhein.", "Parking aur building access check karein.", "Ownership papers aur payment terms padhein."]
+  },
+  sola: {
+    overview: "Sola mein property dekhte waqt ghar ki requirements, exact location aur ownership expenses compare karein. Property purchase se pehle road access, basic utilities aur building ki actual condition ko verify karein.",
+    checks: ["Ownership history aur title verify karein.", "Road aur utility access check karein.", "Construction quality aur ventilation inspect karein.", "Property tax aur maintenance dues poochhein."]
+  },
 };
+
 
 export function generateStaticParams() {
   return Object.keys(areas).map((area) => ({ area }));
